@@ -19,7 +19,7 @@ aliases:
 
 # 第 20 讲　独立性
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-20-independence/) · 官方教材：[第 16 章 独立性](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap16/) · 前置：[第 18 讲](18%20从随机实验到概率空间.md)、[第 19 讲](19%20条件概率、全概率和贝叶斯公式.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-20-independence/) · 官方教材：[第 16 章 独立性](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap16/) · 前置：[第 18 讲](18-probability-spaces.md)、[第 19 讲](19-conditional-probability-and-bayes.md)
 
 一台关键服务器配备了两块电源，单块电源在一年内发生故障的概率都是 $0.01$。如果工程师直接把两个概率相乘，算出同时断电的概率为 $0.01\times 0.01=10^{-4}$，并据此承诺「$99.99\%$ 的年度可用率」，这份承诺很可能隐藏着致命隐患：倘若两块电源接入同一座配电室，而配电室一年内停电的概率为 $0.005$，两块电源同时失效的概率至少高达 $0.005$，比乘积估算高出五十倍。把边缘概率直接相乘并不是免费可用的算术法则，它背后需要一条精确的概率结构假设——**独立性**。
 
@@ -280,4 +280,4 @@ $$
 
 ---
 
-[← 上一讲：条件概率、全概率和贝叶斯公式](19%20条件概率、全概率和贝叶斯公式.md) · [返回目录](README.md) · [下一讲：随机变量与分布 →](21%20随机变量与分布.md)
+[← 上一讲：条件概率、全概率和贝叶斯公式](19-conditional-probability-and-bayes.md) · [返回目录](README.md) · [下一讲：随机变量与分布 →](21-random-variables-and-distributions.md)

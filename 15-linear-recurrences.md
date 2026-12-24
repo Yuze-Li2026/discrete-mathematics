@@ -19,9 +19,9 @@ aliases:
 
 # 第 15 讲　常系数线性递推
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-15-linear-recurrences/) · 官方教材：[第 10 章 递推](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap10/) · 前置：[第 3 讲](03%20强归纳、结构归纳与不变量.md)、[第 14 讲](14%20分治递推.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-15-linear-recurrences/) · 官方教材：[第 10 章 递推](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap10/) · 前置：[第 3 讲](03-strong-structural-induction-and-invariants.md)、[第 14 讲](14-divide-and-conquer-recurrences.md)
 
-移动 $n$ 片汉诺塔圆盘的最少步数满足 $H_n = 2 H_{n-1} + 1$（$H_0 = 0$）；用 $1 \times 2$ 的骨牌铺满一条 $2 \times n$ 的走廊，合法方案数满足 $T_n = T_{n-1} + T_{n-2}$（$T_0 = 1, T_1 = 1$）。与[第 14 讲](14%20分治递推.md)按比例缩小规模的分治递推不同，这类递推按固定步长 $n - 1, \ldots, n - k$ 回溯历史项，且系数均为常数。它们不仅能判断渐近量级，还能通过一套纯代数方法求得对每个 $n$ 均成立的**精确闭式**。
+移动 $n$ 片汉诺塔圆盘的最少步数满足 $H_n = 2 H_{n-1} + 1$（$H_0 = 0$）；用 $1 \times 2$ 的骨牌铺满一条 $2 \times n$ 的走廊，合法方案数满足 $T_n = T_{n-1} + T_{n-2}$（$T_0 = 1, T_1 = 1$）。与[第 14 讲](14-divide-and-conquer-recurrences.md)按比例缩小规模的分治递推不同，这类递推按固定步长 $n - 1, \ldots, n - k$ 回溯历史项，且系数均为常数。它们不仅能判断渐近量级，还能通过一套纯代数方法求得对每个 $n$ 均成立的**精确闭式**。
 
 ## 齐次线性递推与特征方程
 
@@ -278,4 +278,4 @@ $$
 
 ---
 
-[← 上一讲：分治递推](14%20分治递推.md) · [返回目录](README.md) · [下一讲：计数法则一 →](16%20计数法则一.md)
+[← 上一讲：分治递推](14-divide-and-conquer-recurrences.md) · [返回目录](README.md) · [下一讲：计数法则一 →](16-counting-rules-i.md)

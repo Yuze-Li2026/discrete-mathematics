@@ -19,7 +19,7 @@ aliases:
 
 # 第 4 讲　整除、最大公约数与欧几里得算法
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-4-number-theory-i/) · 官方教材：[第 4 章 数论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap04/) · 前置：[第 2 讲](02%20普通归纳法.md)、[第 3 讲](03%20强归纳、结构归纳与不变量.md)（良序原理、状态机）
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-4-number-theory-i/) · 官方教材：[第 4 章 数论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap04/) · 前置：[第 2 讲](02-ordinary-induction.md)、[第 3 讲](03-strong-structural-induction-and-invariants.md)（良序原理、状态机）
 
 电影《虎胆龙威 3》里有一道经典谜题：手边只有一个 $3$ 加仑空桶和一个 $5$ 加仑空桶，水源无限，每步只允许「灌满某桶」「倒空某桶」或「将一桶的水倒入另一桶，直至源桶空或目标桶满」。能否精确量出 $4$ 加仑水？如果把 $5$ 加仑桶换成 $6$ 加仑桶，手握 $3$ 加仑与 $6$ 加仑两只桶，又为什么无论怎么倒都量不出 $4$ 加仑？
 
@@ -88,7 +88,7 @@ $$
 - **部分正确性：** 取不变量 $P(x,y)$ 为「$x,y\in\mathbb{N}$ 不全为零，且 $\gcd(x,y)=\gcd(a,b)$」。初态满足 $P$；由余数约简引理，每次转移都保持 $P$。当算法终止在 $(d,0)$ 时，$\gcd(a,b)=\gcd(d,0)=d$。
 - **终止性：** 取变体函数 $v(x,y)=y\in\mathbb{N}$。带余除法保证 $0\le x\bmod y < y$，因此每一步 $y$ 都严格减小。由良序原理，算法必在有限步内到达 $y=0$。
 
-**为什么欧几里得算法极快（两步减半）。** 与[第 3 讲](03%20强归纳、结构归纳与不变量.md)的更相减损法（遇到 $(10^9,1)$ 要做十亿次减法）不同，欧几里得算法每两步就会让余数缩小一半以上。设连续三步的非零余数为 $r_k>r_{k+1}>r_{k+2}\ge 0$，其中 $r_{k+2}=r_k\bmod r_{k+1}$。分两种情形看：
+**为什么欧几里得算法极快（两步减半）。** 与[第 3 讲](03-strong-structural-induction-and-invariants.md)的更相减损法（遇到 $(10^9,1)$ 要做十亿次减法）不同，欧几里得算法每两步就会让余数缩小一半以上。设连续三步的非零余数为 $r_k>r_{k+1}>r_{k+2}\ge 0$，其中 $r_{k+2}=r_k\bmod r_{k+1}$。分两种情形看：
 
 - 若 $r_{k+1}\le r_k/2$，则直接有 $r_{k+2} < r_{k+1}\le r_k/2$；
 - 若 $r_{k+1}>r_k/2$，则 $r_k$ 除以 $r_{k+1}$ 的商必为 $1$，于是 $r_{k+2}=r_k-r_{k+1} < r_k-r_k/2=r_k/2$。
@@ -162,7 +162,7 @@ $$
 
 ## 欧几里得引理与算术基本定理
 
-贝祖等式最直接的威力，是用四行证明整除论里最关键的引理，从而补齐[第 3 讲](03%20强归纳、结构归纳与不变量.md)留下的素因数分解唯一性。
+贝祖等式最直接的威力，是用四行证明整除论里最关键的引理，从而补齐[第 3 讲](03-strong-structural-induction-and-invariants.md)留下的素因数分解唯一性。
 
 **引理（互素整除引理与欧几里得引理）。** 对任意整数 $a,b,c$：
 
@@ -183,7 +183,7 @@ $$
 
 **定理（算术基本定理，Fundamental Theorem of Arithmetic）。** 每个整数 $n\ge 2$ 都可以写成素数的乘积，且在不计因子顺序的意义下，这种分解是**唯一**的。
 
-**证明。** [第 3 讲](03%20强归纳、结构归纳与不变量.md)已用强归纳法证明了存在性，此处用良序原理证明唯一性。反设存在至少一个整数 $n\ge 2$ 具有两种本质不同的素因数分解，记所有此类整数的集合为 $C\subseteq\mathbb{N}$。由良序原理，取最小元素 $m=\min C$。写出它的两种不同分解：
+**证明。** [第 3 讲](03-strong-structural-induction-and-invariants.md)已用强归纳法证明了存在性，此处用良序原理证明唯一性。反设存在至少一个整数 $n\ge 2$ 具有两种本质不同的素因数分解，记所有此类整数的集合为 $C\subseteq\mathbb{N}$。由良序原理，取最小元素 $m=\min C$。写出它的两种不同分解：
 
 $$
 m=p_1p_2\cdots p_r=q_1q_2\cdots q_s,
@@ -197,7 +197,7 @@ $$
 
 如果 $m'=1$，那么 $r=s=1$ 且 $p_1=q_1$，两种分解完全相同，矛盾；因此 $2\le m' < m$。但 $m'$ 继承了两种本质不同的素因数分解，说明 $m'\in C$ 且 $m' < m$，与 $m=\min C$ 矛盾。故 $C=\emptyset$，分解唯一。$\square$
 
-**通往[第 5 讲](05%20同余、模逆元与%20RSA.md)的桥梁。** 当 $\gcd(a,m)=1$ 时，贝祖等式给出 $sa+tm=1$，即 $m\mid(sa-1)$，写成同余式就是 $sa\equiv 1\pmod m$。换言之，整数 $s$ 正是 $a$ 在模 $m$ 意义下的乘法逆元——这正是[第 5 讲](05%20同余、模逆元与%20RSA.md)模算术与 RSA 密码系统的基石。
+**通往[第 5 讲](05-modular-arithmetic-and-rsa.md)的桥梁。** 当 $\gcd(a,m)=1$ 时，贝祖等式给出 $sa+tm=1$，即 $m\mid(sa-1)$，写成同余式就是 $sa\equiv 1\pmod m$。换言之，整数 $s$ 正是 $a$ 在模 $m$ 意义下的乘法逆元——这正是[第 5 讲](05-modular-arithmetic-and-rsa.md)模算术与 RSA 密码系统的基石。
 
 ## 完整例题　一次线性同余方程的全部解
 
@@ -292,4 +292,4 @@ $$
 
 ---
 
-[← 上一讲：强归纳、结构归纳与不变量](03%20强归纳、结构归纳与不变量.md) · [返回目录](README.md) · [下一讲：同余、模逆元与 RSA →](05%20同余、模逆元与%20RSA.md)
+[← 上一讲：强归纳、结构归纳与不变量](03-strong-structural-induction-and-invariants.md) · [返回目录](README.md) · [下一讲：同余、模逆元与 RSA →](05-modular-arithmetic-and-rsa.md)

@@ -19,7 +19,7 @@ aliases:
 
 # 第 7 讲　匹配与稳定匹配
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-7-matching-problems/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/) · 前置：[第 3 讲](03%20强归纳、结构归纳与不变量.md)、[第 6 讲](06%20图论与着色.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-7-matching-problems/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/) · 前置：[第 3 讲](03-strong-structural-induction-and-invariants.md)、[第 6 讲](06-graph-theory-and-coloring.md)
 
 分配问题往往落入两类截然不同的模型。第一类只关心**能否配对**：把一批项目分给一批成员，每人至多接一个项目，目标是让全部项目都有着落。第二类额外引入**双方偏好**：比如医院与实习生双向排序，此时单有满配还不够，还必须杜绝两个未配对的人私下合意、抛弃各自现有搭档另行结合。前者由二分图匹配与 Hall 定理刻画，后者由 Gale–Shapley 延迟接受算法解决。
 
@@ -273,4 +273,4 @@ $$
 
 ---
 
-[← 上一讲：图论与着色](06%20图论与着色.md) · [返回目录](README.md) · [下一讲：连通性、树与最小生成树 →](08%20连通性、树与最小生成树.md)
+[← 上一讲：图论与着色](06-graph-theory-and-coloring.md) · [返回目录](README.md) · [下一讲：连通性、树与最小生成树 →](08-connectivity-trees-and-mst.md)

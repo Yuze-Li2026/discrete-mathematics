@@ -19,7 +19,7 @@ aliases:
 
 # 第 23 讲　期望的应用、方差与标准差
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-23-expectation-ii/) · 官方教材：[第 18 章 期望](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap18/) · 前置：[第 20 讲](20%20独立性.md)、[第 21 讲](21%20随机变量与分布.md)、[第 22 讲](22%20期望与指示变量.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-23-expectation-ii/) · 官方教材：[第 18 章 期望](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap18/) · 前置：[第 20 讲](20-independence.md)、[第 21 讲](21-random-variables-and-distributions.md)、[第 22 讲](22-expectation-and-indicators.md)
 
 两套服务器计费方案有着完全相同的平均开销：方案甲每次恒定花费 $2$ 元，方案乙以各占一半的概率花费 $0$ 元或 $4$ 元。只看期望，两者都是 $2$ 元，完全分辨不出风险的差异。另一方面，即便只关心平均值本身，把「先算期望」和「做非线性运算」随手调换顺序——例如误以为 $\mathbb{E}[1/X]=1/\mathbb{E}[X]$——也会得出系统性错误。为了补齐期望的这两块盲区，需要两件工具：用**尾概率**稳健地计算非负整数期望，以及用**方差、标准差与协方差**刻画波动与相关性。
 
@@ -209,7 +209,7 @@ $$
 
 ## 完整例题二　帽子错配问题的方差为何恒为 1
 
-回到[第 22 讲](22%20期望与指示变量.md)的帽子错配问题：$n\ge 2$ 个人将帽子随机重排，令 $X=\sum_{i=1}^n I_i$ 为拿回自己帽子的人数，其中 $I_i$ 指示第 $i$ 人拿回自己的帽子。[第 22 讲](22%20期望与指示变量.md)已经证明对任意 $n\ge 1$ 都有 $\mathbb{E}[X]=1$。下面计算 $\operatorname{Var}(X)$。
+回到[第 22 讲](22-expectation-and-indicators.md)的帽子错配问题：$n\ge 2$ 个人将帽子随机重排，令 $X=\sum_{i=1}^n I_i$ 为拿回自己帽子的人数，其中 $I_i$ 指示第 $i$ 人拿回自己的帽子。[第 22 讲](22-expectation-and-indicators.md)已经证明对任意 $n\ge 1$ 都有 $\mathbb{E}[X]=1$。下面计算 $\operatorname{Var}(X)$。
 
 **单个指示变量的方差。** 每个 $I_i\sim\operatorname{Bernoulli}(1/n)$，因此
 
@@ -314,4 +314,4 @@ $$
 
 ---
 
-[← 上一讲：期望与指示变量](22%20期望与指示变量.md) · [返回目录](README.md) · [下一讲：偏差与尾概率 →](24%20偏差与尾概率.md)
+[← 上一讲：期望与指示变量](22-expectation-and-indicators.md) · [返回目录](README.md) · [下一讲：偏差与尾概率 →](24-deviation-and-tail-bounds.md)

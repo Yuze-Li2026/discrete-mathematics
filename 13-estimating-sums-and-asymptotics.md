@@ -19,9 +19,9 @@ aliases:
 
 # 第 13 讲　估和与渐近记号
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-13-sums-and-asymptotics/) · 官方教材：[第 9 章 求和与渐近分析](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap09/) · 前置：[第 12 讲](12%20有限和与精确计算.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-13-sums-and-asymptotics/) · 官方教材：[第 9 章 求和与渐近分析](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap09/) · 前置：[第 12 讲](12-sums-and-closed-forms.md)
 
-[第 12 讲](12%20有限和与精确计算.md)的叠书问题留下了调和数 $H_n = \sum_{k=1}^{n} \frac{1}{k}$，而组合计数与排序下界里频繁出现阶乘 $n! = \prod_{k=1}^{n} k$。这类表达式都没有简洁的初等闭式。面对无法精确收口的和与积，计算思维转向两个具体问题：怎样用解析工具把它们夹在足够紧的上下界之间，以及怎样用一套无歧义的渐近记号精确描述增长量级。
+[第 12 讲](12-sums-and-closed-forms.md)的叠书问题留下了调和数 $H_n = \sum_{k=1}^{n} \frac{1}{k}$，而组合计数与排序下界里频繁出现阶乘 $n! = \prod_{k=1}^{n} k$。这类表达式都没有简洁的初等闭式。面对无法精确收口的和与积，计算思维转向两个具体问题：怎样用解析工具把它们夹在足够紧的上下界之间，以及怎样用一套无歧义的渐近记号精确描述增长量级。
 
 ## 积分估和法（Integral Method）
 
@@ -49,7 +49,7 @@ $$
 \ln(n + 1) = \int_{1}^{n+1} \frac{dx}{x} \le H_n \le 1 + \int_{1}^{n} \frac{dx}{x} = 1 + \ln n.
 $$
 
-夹逼立即带来三条结论：第一，$H_n \to \infty$，因此[第 12 讲](12%20有限和与精确计算.md)中叠书伸出的距离 $\frac{1}{2}H_n$ 可以超过任意给定的长度；要伸出 $10$ 本书的长度（$H_n \ge 20$），至少需要 $n \ge e^{19} \approx 1.78 \times 10^8$ 本书。第二，$H_n = \ln n + O(1)$，实际上差值 $H_n - \ln n$ 收敛于欧拉常数 $\gamma \approx 0.5772$。第三，两边同除以 $\ln n$ 并令 $n \to \infty$，得到渐近等价 $H_n \sim \ln n$。
+夹逼立即带来三条结论：第一，$H_n \to \infty$，因此[第 12 讲](12-sums-and-closed-forms.md)中叠书伸出的距离 $\frac{1}{2}H_n$ 可以超过任意给定的长度；要伸出 $10$ 本书的长度（$H_n \ge 20$），至少需要 $n \ge e^{19} \approx 1.78 \times 10^8$ 本书。第二，$H_n = \ln n + O(1)$，实际上差值 $H_n - \ln n$ 收敛于欧拉常数 $\gamma \approx 0.5772$。第三，两边同除以 $\ln n$ 并令 $n \to \infty$，得到渐近等价 $H_n \sim \ln n$。
 
 **不用微积分的倍增分块法。** 若只需要粗略量级 $H_n = \Theta(\log n)$，可将指标按 $2$ 的幂次分组。对每个整数 $j \ge 0$，区块 $[2^j, 2^{j+1}-1]$ 恰含 $2^j$ 项，块内每项满足 $\frac{1}{2^{j+1}} < \frac{1}{k} \le \frac{1}{2^j}$，于是每个完整区块的和落在区间 $\left(\frac{1}{2}, 1\right]$ 内。前 $n$ 项包含 $\lfloor \log_2 n \rfloor$ 个完整区块（当 $n \ge 2$ 时，从 $j = 0$ 到 $\lfloor \log_2 n \rfloor - 1$）以及至多一个不完整尾块，故
 
@@ -250,4 +250,4 @@ $$
 
 ---
 
-[← 上一讲：有限和与精确计算](12%20有限和与精确计算.md) · [返回目录](README.md) · [下一讲：分治递推 →](14%20分治递推.md)
+[← 上一讲：有限和与精确计算](12-sums-and-closed-forms.md) · [返回目录](README.md) · [下一讲：分治递推 →](14-divide-and-conquer-recurrences.md)

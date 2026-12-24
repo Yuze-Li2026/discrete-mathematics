@@ -18,7 +18,7 @@ aliases:
 
 # 第 16 讲　计数法则一
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-16-counting-rules-i/) · 官方教材：[第 11 章 计数法则](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap11/) · 前置：[第 1 讲](01%20命题、量词与证明.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-16-counting-rules-i/) · 官方教材：[第 11 章 计数法则](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap11/) · 前置：[第 1 讲](01-propositions-quantifiers-and-proofs.md)
 
 组合计数最容易犯的错误，是看到题面就凭印象套排列或组合公式，结果不知不觉算重或算漏。可靠的计数方式恰恰相反：先精确界定「一个合法结果」长什么样，再在待计数集合与已知大小的集合之间构造映射——一一对应的双射、逐层等分支的乘积树，或者每个结果原像个数完全相同的 $k$ 对 $1$ 满射。
 
@@ -119,7 +119,7 @@ $$
 - 无上限时，全部非负整数解数为 $\binom{8 + 3 - 1}{3 - 1} = \binom{10}{2} = 45$。
 - 违规情形是 $x_1 \ge 3$。先往第 $1$ 个盒子放入 $3$ 个标记，再把剩余 $5$ 个标记自由分给 $3$ 个盒子，共有 $\binom{5 + 3 - 1}{3 - 1} = \binom{7}{2} = 21$ 种。
 
-全集减去违规集，合法方案数为 $45 - 21 = 24$。（当多个盒子同时带上限时，违规事件可能重叠，届时需要[第 17 讲](17%20计数法则二.md)的容斥原理。）
+全集减去违规集，合法方案数为 $45 - 21 = 24$。（当多个盒子同时带上限时，违规事件可能重叠，届时需要[第 17 讲](17-counting-rules-ii.md)的容斥原理。）
 
 ## 完整例题一　禁止相邻的线性与环形选座
 
@@ -237,4 +237,4 @@ $$
 
 ---
 
-[← 上一讲：常系数线性递推](15%20常系数线性递推.md) · [返回目录](README.md) · [下一讲：计数法则二 →](17%20计数法则二.md)
+[← 上一讲：常系数线性递推](15-linear-recurrences.md) · [返回目录](README.md) · [下一讲：计数法则二 →](17-counting-rules-ii.md)

@@ -20,7 +20,7 @@ aliases:
 
 # 第 5 讲　同余、模逆元与 RSA
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-5-number-theory-ii/) · 官方教材：[第 4 章 数论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap04/) · 前置：[第 4 讲](04%20整除、最大公约数与欧几里得算法.md)（贝祖等式与互素）
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-5-number-theory-ii/) · 官方教材：[第 4 章 数论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap04/) · 前置：[第 4 讲](04-divisibility-gcd-and-euclidean-algorithm.md)（贝祖等式与互素）
 
 爱丽丝想通过一条全程被窃听的公开信道给鲍勃发送机密消息，但两人此前从未见过面，也没有事先约定过共享密钥。传统对称加密要求收发双方先秘密交换同一把钥匙，在开放网络里难以解决「密钥分发」难题。公钥密码学换了一种思路：鲍勃公开一把**只负责上锁的公钥**，任何人都能用它把明文锁成密文，但只有掌握对应**私钥**的鲍勃才能在合理时间内解开。支撑 RSA 公钥密码系统的数学引擎，正是模算术与欧拉定理。
 
@@ -52,7 +52,7 @@ $$
 
 **定理（模逆元存在与唯一性）。** 设 $m\ge 1$，整数 $a$ 在模 $m$ 下存在**乘法逆元**（即存在整数 $x$ 使 $ax\equiv 1\pmod m$），**当且仅当** $\gcd(a,m)=1$。当逆元存在时，它在模 $m$ 意义下唯一。
 
-**证明。** $ax\equiv 1\pmod m$ 等价于存在整数 $y$ 使 $ax+my=1$。由[第 4 讲](04%20整除、最大公约数与欧几里得算法.md)的贝祖定理，整数线性组合 $ax+my$ 能取到 $1$ 当且仅当 $\gcd(a,m)\mid 1$，即 $\gcd(a,m)=1$。若 $x_1,x_2$ 都是 $a$ 的模 $m$ 逆元，则
+**证明。** $ax\equiv 1\pmod m$ 等价于存在整数 $y$ 使 $ax+my=1$。由[第 4 讲](04-divisibility-gcd-and-euclidean-algorithm.md)的贝祖定理，整数线性组合 $ax+my$ 能取到 $1$ 当且仅当 $\gcd(a,m)\mid 1$，即 $\gcd(a,m)=1$。若 $x_1,x_2$ 都是 $a$ 的模 $m$ 逆元，则
 
 $$
 x_1\equiv x_1(ax_2)=(x_1a)x_2\equiv x_2\pmod m,
@@ -68,7 +68,7 @@ $$
 ac\equiv bc\pmod m \iff a\equiv b\pmod{m/g}.
 $$
 
-**证明。** $ac\equiv bc\pmod m$ 等价于 $m\mid c(a-b)$，两边约去公因子 $g$ 后等价于 $(m/g)\mid(c/g)(a-b)$。因为 $\gcd(c/g,\ m/g)=1$，由[第 4 讲](04%20整除、最大公约数与欧几里得算法.md)的互素整除引理，这当且仅当 $(m/g)\mid(a-b)$，即 $a\equiv b\pmod{m/g}$。$\square$
+**证明。** $ac\equiv bc\pmod m$ 等价于 $m\mid c(a-b)$，两边约去公因子 $g$ 后等价于 $(m/g)\mid(c/g)(a-b)$。因为 $\gcd(c/g,\ m/g)=1$，由[第 4 讲](04-divisibility-gcd-and-euclidean-algorithm.md)的互素整除引理，这当且仅当 $(m/g)\mid(a-b)$，即 $a\equiv b\pmod{m/g}$。$\square$
 
 特别地，当 $\gcd(c,m)=1$ 时，$m/g=m$，可以直接两边消去 $c$ 而保持模数不变；当 $g>1$ 时，消去 $c$ 的代价是**模数必须同步除以 $g$**。回头看前面的反例：$2\cdot 1\equiv 2\cdot 4\pmod 6$ 消去 $2$ 后，模数 $6$ 除以 $\gcd(2,6)=2$ 变为 $3$，得到完全正确的同余式 $1\equiv 4\pmod 3$。
 
@@ -321,4 +321,4 @@ $$
 
 ---
 
-[← 上一讲：整除、最大公约数与欧几里得算法](04%20整除、最大公约数与欧几里得算法.md) · [返回目录](README.md) · [下一讲：图论与着色 →](06%20图论与着色.md)
+[← 上一讲：整除、最大公约数与欧几里得算法](04-divisibility-gcd-and-euclidean-algorithm.md) · [返回目录](README.md) · [下一讲：图论与着色 →](06-graph-theory-and-coloring.md)

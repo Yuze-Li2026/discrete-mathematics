@@ -16,7 +16,7 @@ aliases:
 
 ---
 
-## 一、证明与数论（[第 01 讲](01%20命题、量词与证明.md)–[第 05 讲](05%20同余、模逆元与%20RSA.md)）
+## 一、证明与数论（[第 01 讲](01-propositions-quantifiers-and-proofs.md)–[第 05 讲](05-modular-arithmetic-and-rsa.md)）
 
 - **逻辑等价与量词否定（第 01 讲）：** $P\implies Q$ 等价于 $\neg Q\implies \neg P$ 及 $\neg P\lor Q$；$\neg(\forall x\,P(x))\iff \exists x\,\neg P(x)$，$\neg(\exists x\,P(x))\iff \forall x\,\neg P(x)$。
 - **归纳与良序（第 02–03 讲）：**
@@ -34,7 +34,7 @@ aliases:
 
 ---
 
-## 二、图论与算法（[第 06 讲](06%20图论与着色.md)–[第 11 讲](11%20关系、偏序与任务调度.md)）
+## 二、图论与算法（[第 06 讲](06-graph-theory-and-coloring.md)–[第 11 讲](11-relations-partial-orders-and-scheduling.md)）
 
 - **握手与着色（第 06 讲）：** $\sum_{v\in V}\deg(v)=2|E|$；贪心着色给 $\chi(G)\le \Delta(G)+1$；有限无向图可二着色（二分图）$\iff$ 不含奇环。
 - **匹配与稳定匹配（第 07 讲）：**
@@ -56,14 +56,14 @@ aliases:
 
 ---
 
-## 三、求和、递推与计数（[第 12 讲](12%20有限和与精确计算.md)–[第 17 讲](17%20计数法则二.md)）
+## 三、求和、递推与计数（[第 12 讲](12-sums-and-closed-forms.md)–[第 17 讲](17-counting-rules-ii.md)）
 
 - **常用和式与估计（第 12–13 讲）：**
   - $\sum_{k=0}^{n-1}r^k=\frac{1-r^n}{1-r}$（$r\ne 1$）；$\sum_{k=1}^{\infty}k x^k=\frac{x}{(1-x)^2}$（$|x| < 1$）。
   - 递减函数积分估和：$\int_1^{n+1} f(x)\,dx\le \sum_{k=1}^n f(k)\le f(1)+\int_1^n f(x)\,dx$。
   - **调和数：** $\ln(n+1)\le H_n\le 1+\ln n$，$H_n=\ln n+\gamma+O(1/n)\sim\ln n$。
   - **斯特林公式：** $n!\sim\sqrt{2\pi n}(n/e)^n$，$\ln(n!)\sim n\ln n$。
-**分治递推（[第 14 讲](14%20分治递推.md)，Akra–Bazzi 定理）：** 对 $T(x)=\sum_{i=1}^k a_i T(b_i x+h_i(x))+g(x)$，解 $\sum a_i b_i^p=1$ 得
+**分治递推（[第 14 讲](14-divide-and-conquer-recurrences.md)，Akra–Bazzi 定理）：** 对 $T(x)=\sum_{i=1}^k a_i T(b_i x+h_i(x))+g(x)$，解 $\sum a_i b_i^p=1$ 得
 
 $$
 T(x)=\Theta\!\left(x^p\left(1+\int_1^x \frac{g(u)}{u^{p+1}}\,du\right)\right).
@@ -79,7 +79,7 @@ $$
 
 ---
 
-## 四、离散概率（[第 18 讲](18%20从随机实验到概率空间.md)–[第 25 讲](25%20随机游走与赌徒破产.md)）
+## 四、离散概率（[第 18 讲](18-probability-spaces.md)–[第 25 讲](25-random-walks-and-gamblers-ruin.md)）
 
 - **概率基础与贝叶斯（第 18–20 讲）：**
   - **并集上界（无需独立）：** $\Pr(\bigcup_i A_i)\le \sum_i\Pr(A_i)$。
@@ -102,7 +102,7 @@ $$
 - **三大尾界（第 24 讲）：**
   - **Markov（$X\ge 0$）：** $\Pr(X\ge a)\le \mathbb{E}[X]/a$；
   - **Chebyshev（仅需方差 / 两两独立）：** $\Pr(\lvert X-\mu\rvert\ge t)\le \operatorname{Var}(X)/t^2$；
-**乘性 Chernoff 界（[第 24 讲](24%20偏差与尾概率.md)，相互独立 $0$-$1$ 和，$\mu=\mathbb{E}[X]$）：**
+**乘性 Chernoff 界（[第 24 讲](24-deviation-and-tail-bounds.md)，相互独立 $0$-$1$ 和，$\mu=\mathbb{E}[X]$）：**
 
 $$
 \Pr\bigl(X\ge (1+\delta)\mu\bigr)\le \left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu \le \exp\!\left(-\frac{\delta^2\mu}{2+\delta}\right)\quad (\delta > 0).

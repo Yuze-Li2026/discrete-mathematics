@@ -20,7 +20,7 @@ aliases:
 
 # 第 10 讲　欧拉回路、哈密顿路径与有向图
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-10-graph-theory-iii/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/)、[第 6 章 有向图](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap06/) · 前置：[第 6 讲](06%20图论与着色.md)、[第 8 讲](08%20连通性、树与最小生成树.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-10-graph-theory-iii/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/)、[第 6 章 有向图](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap06/) · 前置：[第 6 讲](06-graph-theory-and-coloring.md)、[第 8 讲](08-connectivity-trees-and-mst.md)
 
 哥尼斯堡七桥问题要求把每座**桥（边）**恰好走一遍；巡回访问问题要求把每座**城市（顶点）**恰好访一遍；印刷电路板布线则要求把连线画在平面上而**互不交叉**。三类问题看起来相近，数学结构却天差地别：走遍边由极其简单的度数条件完全刻画，走遍顶点在一般图上毫无简易判据、但在竞赛图里必然可行，而平面布线则受制于欧拉公式给出的严格边数天花板。
 
@@ -160,7 +160,7 @@ $$
 
 **证明。** 对边数与生成树边数之差 $c=e-(v-1)\ge 0$ 做归纳。
 
-**基础情形（$c=0$）。** $e=v-1$ 且图连通，由[第 8 讲](08%20连通性、树与最小生成树.md)知图是一棵树，不含任何环，无法围出任何有界区域，故只有 $f=1$ 个外部面，从而 $v-e+f=v-(v-1)+1=2$。
+**基础情形（$c=0$）。** $e=v-1$ 且图连通，由[第 8 讲](08-connectivity-trees-and-mst.md)知图是一棵树，不含任何环，无法围出任何有界区域，故只有 $f=1$ 个外部面，从而 $v-e+f=v-(v-1)+1=2$。
 
 **归纳步骤（$c\ge 1$）。** 图不是树，故必含至少一条简单环 $C$。任取一条环边 $e_0\in C$。在平面嵌入中，环 $C$ 把平面隔成内外两部分，$e_0$ 两侧毗邻两个不同的面。删去 $e_0$ 后，由桥的环判据知图仍保持连通，原来被 $e_0$ 隔开的两个面合并成一个面：顶点数 $v$ 不变，边数变为 $e-1$，面数变为 $f-1$。对残余图应用归纳假设，得
 
@@ -192,7 +192,7 @@ $$
 - **$K_5$ 非平面：** $v=5,\ e=\binom{5}{2}=10>3\cdot 5-6=9$；
 - **$K_{3,3}$ 非平面：** $K_{3,3}$ 是二分图故无三角形，$v=6,\ e=3\cdot 3=9>2\cdot 6-4=8$。
 
-把 $e\le 3v-6$ 与[第 6 讲](06%20图论与着色.md)的握手定理结合，还能直接推出平面图的着色上界：任意简单平面图的平均度数严格小于 $6$，因此**必存在度数不超过 $5$ 的顶点**；顺着这个低度顶点对顶点数做归纳，四行之内就能证明**每张简单平面图均可 $6$-着色**（$\chi(G)\le 6$，完整证明见本讲练习第 3 题）。
+把 $e\le 3v-6$ 与[第 6 讲](06-graph-theory-and-coloring.md)的握手定理结合，还能直接推出平面图的着色上界：任意简单平面图的平均度数严格小于 $6$，因此**必存在度数不超过 $5$ 的顶点**；顺着这个低度顶点对顶点数做归纳，四行之内就能证明**每张简单平面图均可 $6$-着色**（$\chi(G)\le 6$，完整证明见本讲练习第 3 题）。
 
 ## 完整例题　用结构不变量排除哈密顿环与平面嵌入
 
@@ -301,4 +301,4 @@ $$
 
 ---
 
-[← 上一讲：通信网络](09%20通信网络.md) · [返回目录](README.md) · [下一讲：关系、偏序与任务调度 →](11%20关系、偏序与任务调度.md)
+[← 上一讲：通信网络](09-communication-networks.md) · [返回目录](README.md) · [下一讲：关系、偏序与任务调度 →](11-relations-partial-orders-and-scheduling.md)

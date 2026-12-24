@@ -21,7 +21,7 @@ aliases:
 
 # 第 11 讲　关系、偏序与任务调度
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-11-relations-partial-orders-and-scheduling/) · 官方教材：[第 7 章 关系与偏序](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/) · 前置：[第 10 讲](10%20欧拉回路、哈密顿路径与有向图.md)（有向图）
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-11-relations-partial-orders-and-scheduling/) · 官方教材：[第 7 章 关系与偏序](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap07/) · 前置：[第 10 讲](10-euler-hamilton-digraphs-and-planarity.md)（有向图）
 
 编译大型软件工程时，某些源文件必须在另一些文件之前完成编译，彼此无关的模块则可以同时编译。面对一张错综复杂的依赖网，第一个问题是：怎样把任务排成一个不违背任何先决条件的串行顺序？第二个问题是：如果手头有无限多台——或者恰好 $p$ 台——并行处理器，全部完工最快需要多久？回答这两个问题，需要把「依赖」抽象成偏序关系。
 
@@ -293,4 +293,4 @@ $$
 
 ---
 
-[← 上一讲：欧拉回路、哈密顿路径与有向图](10%20欧拉回路、哈密顿路径与有向图.md) · [返回目录](README.md) · [下一讲：有限和与精确计算 →](12%20有限和与精确计算.md)
+[← 上一讲：欧拉回路、哈密顿路径与有向图](10-euler-hamilton-digraphs-and-planarity.md) · [返回目录](README.md) · [下一讲：有限和与精确计算 →](12-sums-and-closed-forms.md)

@@ -20,7 +20,7 @@ aliases:
 
 # 第 19 讲　条件概率、全概率和贝叶斯公式
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-19-conditional-probability/) · 官方教材：[第 15 章 条件概率](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap15/) · 前置：[第 18 讲](18%20从随机实验到概率空间.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-19-conditional-probability/) · 官方教材：[第 15 章 条件概率](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap15/) · 前置：[第 18 讲](18-probability-spaces.md)
 
 一种罕见病在人群中的患病率只有 $0.1\%$。现有一套检测方案，对真正患病者有 $99\%$ 的概率检出阳性（真阳性率），对健康人只有 $1\%$ 的概率误报阳性（假阳性率）。一名从人群中随机抽检的受试者拿到了阳性报告。直觉往往立刻给出「患病概率高达 $99\%$」的判断，但严格计算会表明：他真正患病的概率还不到 $10\%$，反而有超过 $90\%$ 的可能完全健康。直觉之所以偏差十倍，在于忽略了「新观测如何缩小样本空间、重新分配权重」。刻画这一更新过程的数学工具，正是条件概率、全概率公式与贝叶斯公式。
 
@@ -34,7 +34,7 @@ $$
 
 **几何与结构视角。** 已知事件 $B$ 已经发生，所有落在 $B$ 之外的基本结果都被排除，样本空间从 $\Omega$ 收缩到 $B$。为了使新空间中所有结果的权重之和重新等于 $1$，必须把 $B$ 内每个基本结果的概率同比放大 $1/\Pr(B)$ 倍，使得 $\Pr(B\mid B)=1$。
 
-由此容易验证，固定条件事件 $B$（$\Pr(B)>0$）后，映射 $A\mapsto\Pr(A\mid B)$ 本身就是一个合法的概率测度，[第 18 讲](18%20从随机实验到概率空间.md)的所有概率法则在「给定 $B$」的世界里照常成立。例如：
+由此容易验证，固定条件事件 $B$（$\Pr(B)>0$）后，映射 $A\mapsto\Pr(A\mid B)$ 本身就是一个合法的概率测度，[第 18 讲](18-probability-spaces.md)的所有概率法则在「给定 $B$」的世界里照常成立。例如：
 
 - 补事件法则：$\Pr(A^c\mid B)=1-\Pr(A\mid B)$（注意补集只取在条件符号左侧，一般而言 $\Pr(A\mid B^c)\ne 1-\Pr(A\mid B)$）；
 - 容斥公式：$\Pr(A_1\cup A_2\mid B)=\Pr(A_1\mid B)+\Pr(A_2\mid B)-\Pr(A_1\cap A_2\mid B)$；
@@ -52,7 +52,7 @@ $$
 \Pr(A_1)\cdot\frac{\Pr(A_1\cap A_2)}{\Pr(A_1)}\cdot\frac{\Pr(A_1\cap A_2\cap A_3)}{\Pr(A_1\cap A_2)}\cdots\frac{\Pr(A_1\cap\cdots\cap A_n)}{\Pr(A_1\cap\cdots\cap A_{n-1})}=\Pr(A_1\cap\cdots\cap A_n).
 $$
 
-这正是[第 18 讲](18%20从随机实验到概率空间.md)四步法概率树中「沿路径把各步边概率相乘得到叶节点概率」的严格理论依据——树上第 $k$ 层的每条分支权重，本质上就是给定前 $k-1$ 步轨迹的条件概率。
+这正是[第 18 讲](18-probability-spaces.md)四步法概率树中「沿路径把各步边概率相乘得到叶节点概率」的严格理论依据——树上第 $k$ 层的每条分支权重，本质上就是给定前 $k-1$ 步轨迹的条件概率。
 
 **警惕检察官谬误（Prosecutor's Fallacy）。** 条件概率不具有对称性，绝不能把 $\Pr(A\mid B)$ 与 $\Pr(B\mid A)$ 混为一谈。例如某项生物特征比对在无辜者中出现巧合匹配的概率为 $\Pr(\text{匹配}\mid\text{无辜})=10^{-6}$。若警方从一座一千万人口的城市数据库里单纯筛出一名匹配者并起诉，检方若宣称「此人无辜的概率只有百万分之一」，就犯了把 $\Pr(\text{匹配}\mid\text{无辜})$ 偷换成 $\Pr(\text{无辜}\mid\text{匹配})$ 的谬误。事实上，一千万无辜市民中预计会有大约 $10$ 人出现巧合匹配，加上真正的作案者 $1$ 人，仅凭数据库匹配时，该嫌疑人无辜的概率反而高达 $10/11$ 以上。要从「给定原因时证据出现的概率」反推「给定证据时该原因成立的概率」，必须使用贝叶斯公式。
 
@@ -270,4 +270,4 @@ $$
 
 ---
 
-[← 上一讲：从随机实验到概率空间](18%20从随机实验到概率空间.md) · [返回目录](README.md) · [下一讲：独立性 →](20%20独立性.md)
+[← 上一讲：从随机实验到概率空间](18-probability-spaces.md) · [返回目录](README.md) · [下一讲：独立性 →](20-independence.md)

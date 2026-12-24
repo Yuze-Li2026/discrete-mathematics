@@ -19,7 +19,7 @@ aliases:
 
 # 第 2 讲　普通归纳法
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-2-induction/) · 官方教材：[第 3 章 归纳法](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap03/) · 前置：[第 1 讲](01%20命题、量词与证明.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-2-induction/) · 官方教材：[第 3 章 归纳法](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap03/) · 前置：[第 1 讲](01-propositions-quantifiers-and-proofs.md)
 
 欧拉（Euler）在 1772 年提出多项式 $f(n)=n^2+n+41$。把非负整数逐个代进去检验：$f(0)=41$，$f(1)=43$，$f(2)=47$，$f(3)=53$，一路验到 $f(39)=1601$，整整四十个输出全是素数。如果仅凭前四十个例子就断言「对所有 $n\in\mathbb{N}$，$n^2+n+41$ 都是素数」，下一项就会立刻打脸：
 
@@ -139,7 +139,7 @@ $$
 
 因为基础情形 $P(n_0)$ 成立，所以 $t_0\ne 0$，即 $t_0\ge 1$，从而 $t_0-1\in\mathbb{N}$ 且 $t_0-1 < t_0$。由 $t_0$ 的最小性，$t_0-1\notin C$，这意味着 $P(n_0+t_0-1)$ 为真。令 $k=n_0+t_0-1\ge n_0$，应用归纳步骤 $P(k)\implies P(k+1)$，立得 $P(n_0+t_0)$ 为真，与 $t_0\in C$ 矛盾。因此 $C=\emptyset$，对一切 $n\ge n_0$，$P(n)$ 成立。$\square$
 
-反过来，也可以用强归纳推出良序原理（见[第 3 讲](03%20强归纳、结构归纳与不变量.md)），二者在逻辑上等价。在许多不显含递推步长的问题里，直接用良序原理比强行套归纳法更简练。
+反过来，也可以用强归纳推出良序原理（见[第 3 讲](03-strong-structural-induction-and-invariants.md)），二者在逻辑上等价。在许多不显含递推步长的问题里，直接用良序原理比强行套归纳法更简练。
 
 ```mermaid
 flowchart LR
@@ -153,7 +153,7 @@ flowchart LR
     end
 ```
 
-**例 3（用良序原理重证 $\sqrt{2}$ 是无理数）。** [第 1 讲](01%20命题、量词与证明.md)在证明 $\sqrt{2}\notin\mathbb{Q}$ 时，预先假定了分数能约成最简形式。用良序原理可以一步绕过这个前提。
+**例 3（用良序原理重证 $\sqrt{2}$ 是无理数）。** [第 1 讲](01-propositions-quantifiers-and-proofs.md)在证明 $\sqrt{2}\notin\mathbb{Q}$ 时，预先假定了分数能约成最简形式。用良序原理可以一步绕过这个前提。
 
 **证明。** 反设 $\sqrt{2}$ 是有理数。由于 $\sqrt{2}>0$，存在正整数 $a,b$ 使 $\sqrt{2}=a/b$。令
 
@@ -266,4 +266,4 @@ $$
 
 ---
 
-[← 上一讲：命题、量词与证明](01%20命题、量词与证明.md) · [返回目录](README.md) · [下一讲：强归纳、结构归纳与不变量 →](03%20强归纳、结构归纳与不变量.md)
+[← 上一讲：命题、量词与证明](01-propositions-quantifiers-and-proofs.md) · [返回目录](README.md) · [下一讲：强归纳、结构归纳与不变量 →](03-strong-structural-induction-and-invariants.md)

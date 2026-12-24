@@ -18,7 +18,7 @@ aliases:
 
 # 第 18 讲　从随机实验到概率空间
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-18-probability-introduction/) · 官方教材：[第 14 章 事件与概率空间](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap14/) · 前置：[第 16 讲](16%20计数法则一.md)、[第 17 讲](17%20计数法则二.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-18-probability-introduction/) · 官方教材：[第 14 章 事件与概率空间](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap14/) · 前置：[第 16 讲](16-counting-rules-i.md)、[第 17 讲](17-counting-rules-ii.md)
 
 一句日常语言里的「随机抽取」，往往藏着多种完全不同的数学模型。从袋中抽两个球，抽完后放不放回？掷两枚骰子看点数和，各个和值是否等可能？在没有写清数据的生成机制与样本空间之前，仅凭直觉猜概率极易失手——人们常误以为点数和 $2$ 到 $12$ 机会均等，误以为三门游戏里换不换门一样，甚至误以为「某枚骰子大概率赢过另一枚」像实数大小一样具有传递性。建立离散概率空间，正是为了把模糊的直觉替换成可验证的精确计算。
 
@@ -231,4 +231,4 @@ $$
 
 ---
 
-[← 上一讲：计数法则二](17%20计数法则二.md) · [返回目录](README.md) · [下一讲：条件概率、全概率和贝叶斯公式 →](19%20条件概率、全概率和贝叶斯公式.md)
+[← 上一讲：计数法则二](17-counting-rules-ii.md) · [返回目录](README.md) · [下一讲：条件概率、全概率和贝叶斯公式 →](19-conditional-probability-and-bayes.md)

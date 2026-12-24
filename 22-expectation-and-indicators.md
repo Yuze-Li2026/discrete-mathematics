@@ -20,9 +20,9 @@ aliases:
 
 # 第 22 讲　期望与指示变量
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-22-expectation-i/) · 官方教材：[第 18 章 期望](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap18/) · 前置：[第 12 讲](12%20有限和与精确计算.md)、[第 13 讲](13%20估和与渐近记号.md)、[第 21 讲](21%20随机变量与分布.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-22-expectation-i/) · 官方教材：[第 18 章 期望](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap18/) · 前置：[第 12 讲](12-sums-and-closed-forms.md)、[第 13 讲](13-estimating-sums-and-asymptotics.md)、[第 21 讲](21-random-variables-and-distributions.md)
 
-$n$ 个人把帽子抛向空中，再各自随机捡回一顶，假设所有 $n!$ 种分配方式等可能出现。平均会有多少人拿回自己的帽子？如果先求「恰有 $k$ 人拿回自己帽子」的完整概率分布，需要动用[第 17 讲](17%20计数法则二.md)的容斥原理与错排计数，再按定义把每个取值加权求和。但只要换个视角，答案其实对任意 $n\ge 1$ 恒等于 $1$，而且证明只有三行。这一工具就是**期望线性**与**指示变量**。
+$n$ 个人把帽子抛向空中，再各自随机捡回一顶，假设所有 $n!$ 种分配方式等可能出现。平均会有多少人拿回自己的帽子？如果先求「恰有 $k$ 人拿回自己帽子」的完整概率分布，需要动用[第 17 讲](17-counting-rules-ii.md)的容斥原理与错排计数，再按定义把每个取值加权求和。但只要换个视角，答案其实对任意 $n\ge 1$ 恒等于 $1$，而且证明只有三行。这一工具就是**期望线性**与**指示变量**。
 
 ## 期望的定义与线性性质
 
@@ -143,7 +143,7 @@ $$
 
 这一结果直接给出了**插入排序的平均交换次数**：每当插入排序将当前元素向左移动时，每跨越一个比它大的前序元素就消除恰好一个逆序对，因此整个算法执行的相邻交换总次数精确等于初始排列的逆序对数。随机输入下，插入排序平均需要 $\frac{n(n-1)}{4}=\Theta(n^2)$ 次交换。
 
-注意这些指示变量并不相互独立：例如 $I_{23}=1$（$3$ 在 $2$ 之前）与 $I_{12}=1$（$2$ 在 $1$ 之前）同时发生时，必然迫使 $I_{13}=1$（$3$ 在 $1$ 之前）。这种依赖对均值毫无影响，但会在[第 23 讲](23%20期望的应用、方差与标准差.md)计算方差时通过协方差显现出来。
+注意这些指示变量并不相互独立：例如 $I_{23}=1$（$3$ 在 $2$ 之前）与 $I_{12}=1$（$2$ 在 $1$ 之前）同时发生时，必然迫使 $I_{13}=1$（$3$ 在 $1$ 之前）。这种依赖对均值毫无影响，但会在[第 23 讲](23-variance-and-standard-deviation.md)计算方差时通过协方差显现出来。
 
 ## 条件期望与全期望公式
 
@@ -174,7 +174,7 @@ $$
 - 若首次成功（概率 $p$），共需 $1$ 次试验，即 $\mathbb{E}[G\mid S]=1$；
 - 若首次失败（概率 $1-p$），已经消耗了 $1$ 次试验，而后续试验相互独立且与初始状态完全同分布，故 $\mathbb{E}[G\mid F]=1+\mathbb{E}[G]$。
 
-在使用全期望公式消元之前，必须先确认 $\mathbb{E}[G] < \infty$，否则方程 $\infty=1+(1-p)\infty$ 无法两边相减。当 $p=1$ 时 $G\equiv 1$ 平凡成立；当 $0 < p < 1$ 时，定义级数 $\sum_{k=1}^{\infty}k(1-p)^{k-1}p$ 的相邻项比值 $\frac{k+1}{k}(1-p)\to 1-p < 1$，由比值判别法可知其收敛（用[第 12 讲](12%20有限和与精确计算.md)的等比级数求导也可直接算出该级数等于 $1/p$）。有限性确认后，第一步条件化的方程立即生效：
+在使用全期望公式消元之前，必须先确认 $\mathbb{E}[G] < \infty$，否则方程 $\infty=1+(1-p)\infty$ 无法两边相减。当 $p=1$ 时 $G\equiv 1$ 平凡成立；当 $0 < p < 1$ 时，定义级数 $\sum_{k=1}^{\infty}k(1-p)^{k-1}p$ 的相邻项比值 $\frac{k+1}{k}(1-p)\to 1-p < 1$，由比值判别法可知其收敛（用[第 12 讲](12-sums-and-closed-forms.md)的等比级数求导也可直接算出该级数等于 $1/p$）。有限性确认后，第一步条件化的方程立即生效：
 
 $$
 \mathbb{E}[G]=p\cdot 1+(1-p)\bigl(1+\mathbb{E}[G]\bigr)=1+(1-p)\mathbb{E}[G]\implies p\,\mathbb{E}[G]=1\implies \mathbb{E}[G]=\frac{1}{p}.
@@ -219,7 +219,7 @@ $$
 \mathbb{E}[T]=\sum_{k=1}^n \mathbb{E}[T_k]=\sum_{k=1}^n \frac{n}{n-k+1}=n\sum_{j=1}^n \frac{1}{j}=nH_n,
 $$
 
-其中 $H_n=\sum_{j=1}^n\frac{1}{j}$ 是第 $n$ 个调和数。由[第 13 讲](13%20估和与渐近记号.md)的调和数渐近估计 $H_n=\ln n+\gamma+O(1/n)$（欧拉常数 $\gamma\approx 0.5772$），可得
+其中 $H_n=\sum_{j=1}^n\frac{1}{j}$ 是第 $n$ 个调和数。由[第 13 讲](13-estimating-sums-and-asymptotics.md)的调和数渐近估计 $H_n=\ln n+\gamma+O(1/n)$（欧拉常数 $\gamma\approx 0.5772$），可得
 
 $$
 \mathbb{E}[T]=n\ln n+\gamma n+O(1)\sim n\ln n.
@@ -286,4 +286,4 @@ $$
 
 ---
 
-[← 上一讲：随机变量与分布](21%20随机变量与分布.md) · [返回目录](README.md) · [下一讲：期望的应用、方差与标准差 →](23%20期望的应用、方差与标准差.md)
+[← 上一讲：随机变量与分布](21-random-variables-and-distributions.md) · [返回目录](README.md) · [下一讲：期望的应用、方差与标准差 →](23-variance-and-standard-deviation.md)

@@ -19,7 +19,7 @@ aliases:
 
 # 第 24 讲　偏差与尾概率
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-24-large-deviations/) · 官方教材：[第 19 章 偏差](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap19/) · 前置：[第 20 讲](20%20独立性.md)、[第 22 讲](22%20期望与指示变量.md)、[第 23 讲](23%20期望的应用、方差与标准差.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-24-large-deviations/) · 官方教材：[第 19 章 偏差](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap19/) · 前置：[第 20 讲](20-independence.md)、[第 22 讲](22-expectation-and-indicators.md)、[第 23 讲](23-variance-and-standard-deviation.md)
 
 一台服务集群处理 $200$ 次请求，平均只失败 $2$ 次；一次抽样民调的样本比例在期望上精确等于真实支持率。但均值本身并不能回答工程与统计中最要紧的问题：**实际观测值大幅偏离均值的概率有多大？** 当随机变量由大量可能相关的分量组成时，求出精确分布往往既昂贵又不可行。**尾概率不等式**把我们手头已有的部分信息——非负性与均值、方差、或相互独立性——直接转化为严格的概率上界。
 
@@ -78,7 +78,7 @@ $$
 \Pr\bigl(\lvert \bar{X}_n-\mu\rvert\ge\varepsilon\bigr)\le\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0.
 $$
 
-**证明。** 由期望线性得 $\mathbb{E}[\bar{X}_n]=\frac{1}{n}\sum_{i=1}^n\mu=\mu$。由两两独立时的方差可加性与仿射缩放（[第 23 讲](23%20期望的应用、方差与标准差.md)），
+**证明。** 由期望线性得 $\mathbb{E}[\bar{X}_n]=\frac{1}{n}\sum_{i=1}^n\mu=\mu$。由两两独立时的方差可加性与仿射缩放（[第 23 讲](23-variance-and-standard-deviation.md)），
 
 $$
 \operatorname{Var}(\bar{X}_n)=\frac{1}{n^2}\sum_{i=1}^n\operatorname{Var}(X_i)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.
@@ -116,7 +116,7 @@ $$
 \Pr(X\ge a)=\Pr(e^{sX}\ge e^{sa})\le e^{-sa}\,\mathbb{E}[e^{sX}] \qquad (\forall s>0).
 $$
 
-若 $X_1,\ldots,X_n$ **相互独立**，则 $e^{sX_1},\ldots,e^{sX_n}$ 也相互独立，乘积法则（[第 22 讲](22%20期望与指示变量.md)）把指数矩完全拆开：
+若 $X_1,\ldots,X_n$ **相互独立**，则 $e^{sX_1},\ldots,e^{sX_n}$ 也相互独立，乘积法则（[第 22 讲](22-expectation-and-indicators.md)）把指数矩完全拆开：
 
 $$
 \mathbb{E}[e^{sX}]=\mathbb{E}\!\left[\prod_{i=1}^n e^{sX_i}\right]=\prod_{i=1}^n \mathbb{E}[e^{sX_i}].
@@ -281,4 +281,4 @@ $$
 
 ---
 
-[← 上一讲：期望的应用、方差与标准差](23%20期望的应用、方差与标准差.md) · [返回目录](README.md) · [下一讲：随机游走与赌徒破产 →](25%20随机游走与赌徒破产.md)
+[← 上一讲：期望的应用、方差与标准差](23-variance-and-standard-deviation.md) · [返回目录](README.md) · [下一讲：随机游走与赌徒破产 →](25-random-walks-and-gamblers-ruin.md)

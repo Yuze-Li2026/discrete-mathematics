@@ -20,7 +20,7 @@ aliases:
 
 # 第 6 讲　图论与着色
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-6-graph-theory-and-coloring/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/) · 前置：[第 1 讲](01%20命题、量词与证明.md)、[第 2 讲](02%20普通归纳法.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-6-graph-theory-and-coloring/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/) · 前置：[第 1 讲](01-propositions-quantifiers-and-proofs.md)、[第 2 讲](02-ordinary-induction.md)
 
 安排考试时，同一名考生参加的两门考试必须分开。假设每场考试占用一个时段，考场容量充足。我们要找出一份无冲突的时间表，并证明再少一个时段就排不出来。
 
@@ -135,7 +135,7 @@ flowchart LR
 
 更一般地，**Brooks 定理**表明：连通简单图只有在它是完全图 $K_n$ 或奇环 $C_{2k+1}$ 时，色数才会达到贪心上界 $\Delta(G)+1$；其余连通图都满足 $\chi(G)\le \Delta(G)$。
 
-顶点顺序也可以主动设计。若图 $G$ 的每个非空子图都至少有一个度不超过 $d$ 的顶点，就反复删除当前图中度 $\le d$ 的顶点并记下删除次序，再**按删除的逆序**做贪心着色。每个顶点 $v$ 着色时，已经着色的邻居恰好是 $v$ 被删除那一刻仍留在图中的邻居，数量不超过 $d$，因此 $d+1$ 种颜色必然足够（[第 10 讲](10%20欧拉回路、哈密顿路径与有向图.md)将用这一方法直接证明所有简单平面图都可 $6$ 着色）。
+顶点顺序也可以主动设计。若图 $G$ 的每个非空子图都至少有一个度不超过 $d$ 的顶点，就反复删除当前图中度 $\le d$ 的顶点并记下删除次序，再**按删除的逆序**做贪心着色。每个顶点 $v$ 着色时，已经着色的邻居恰好是 $v$ 被删除那一刻仍留在图中的邻居，数量不超过 $d$，因此 $d+1$ 种颜色必然足够（[第 10 讲](10-euler-hamilton-digraphs-and-planarity.md)将用这一方法直接证明所有简单平面图都可 $6$ 着色）。
 
 ## 两色可行性的判据
 
@@ -192,4 +192,4 @@ $1,2,3$ 成三角形，至少要三色。依次给 $1,\ldots,6$ 上 $1,2,3,1,2,3
 
 ---
 
-[← 上一讲：同余、模逆元与 RSA](05%20同余、模逆元与%20RSA.md) · [返回目录](README.md) · [下一讲：匹配与稳定匹配 →](07%20匹配与稳定匹配.md)
+[← 上一讲：同余、模逆元与 RSA](05-modular-arithmetic-and-rsa.md) · [返回目录](README.md) · [下一讲：匹配与稳定匹配 →](07-matching-and-stable-marriage.md)

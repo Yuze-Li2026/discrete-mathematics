@@ -19,7 +19,7 @@ aliases:
 
 # 第 3 讲　强归纳、结构归纳与不变量
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-3-strong-induction/) · 官方教材：[第 3 章 归纳法（含 §3.3 状态机）](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap03/) · 前置：[第 2 讲](02%20普通归纳法.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-3-strong-induction/) · 官方教材：[第 3 章 归纳法（含 §3.3 状态机）](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap03/) · 前置：[第 2 讲](02-ordinary-induction.md)
 
 普通归纳在推导 $P(k+1)$ 时，只允许借用紧邻的前一步 $P(k)$。一旦问题需要把合数 $n$ 拆成任意两个更小的真因子 $a,b < n$，或二阶递推需要同时回看 $n-1$ 与 $n-2$，或者研究对象根本不是整数，而是递归构造的二叉树、合法括号串与逐步演化的程序状态，普通归纳的单一模板就显得太窄。强归纳法、结构归纳法与状态机不变量把同一种归纳思想延伸到这三类离散结构上。
 
@@ -45,7 +45,7 @@ aliases:
 
 由强归纳法，对一切 $n\ge 2$，$P(n)$ 成立。$\square$
 
-注意这里只证明了素因数分解的**存在性**；证明分解在忽略因子顺序时**唯一**，需要[第 4 讲](04%20整除、最大公约数与欧几里得算法.md)的贝祖等式与欧几里得引理。
+注意这里只证明了素因数分解的**存在性**；证明分解在忽略因子顺序时**唯一**，需要[第 4 讲](04-divisibility-gcd-and-euclidean-algorithm.md)的贝祖等式与欧几里得引理。
 
 **例 2（二阶递推与多基础情形）。** 给定数列 $a_0=0$、$a_1=1$，且对所有 $n\ge 2$ 满足 $a_n=3a_{n-1}-2a_{n-2}$。证明：对所有 $n\ge 0$，$a_n=2^n-1$。
 
@@ -144,7 +144,7 @@ $$
 
 由结构归纳法，对一切 $w\in M$，$P(w)$ 成立。$\square$
 
-注意在规则 2 中，要推 $st$ 的前缀不等式，离不开对 $s$ 的总计数相等条件 $l(s)=r(s)$——将两条性质合并证明，正是[第 2 讲](02%20普通归纳法.md)「加强归纳假设」在结构归纳中的自然再现。
+注意在规则 2 中，要推 $st$ 的前缀不等式，离不开对 $s$ 的总计数相等条件 $l(s)=r(s)$——将两条性质合并证明，正是[第 2 讲](02-ordinary-induction.md)「加强归纳假设」在结构归纳中的自然再现。
 
 ## 状态机、保留不变量与程序正确性
 
@@ -285,4 +285,4 @@ $$
 
 ---
 
-[← 上一讲：普通归纳法](02%20普通归纳法.md) · [返回目录](README.md) · [下一讲：整除、最大公约数与欧几里得算法 →](04%20整除、最大公约数与欧几里得算法.md)
+[← 上一讲：普通归纳法](02-ordinary-induction.md) · [返回目录](README.md) · [下一讲：整除、最大公约数与欧几里得算法 →](04-divisibility-gcd-and-euclidean-algorithm.md)

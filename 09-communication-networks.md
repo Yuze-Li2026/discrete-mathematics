@@ -19,7 +19,7 @@ aliases:
 
 # 第 9 讲　通信网络
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-9-communication-networks/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/) · 前置：[第 6 讲](06%20图论与着色.md)（二分图二着色）
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-9-communication-networks/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/) · 前置：[第 6 讲](06-graph-theory-and-coloring.md)（二分图二着色）
 
 数据中心或并行芯片内部有 $N$ 个输入端口和 $N$ 个输出端口，需要同时把 $N$ 个数据包分别送达 $N$ 个互不相同的目的地。如果把所有连线拧到一颗中央路由器上，跳数极短，但中心迅速拥堵；如果每对输入与输出都拉直连线，拥堵消失了，布线成本却按 $N^2$ 增长。通信网络设计的核心，就是在**传输延迟**、**硬件开关成本**与**并发拥塞**三者之间寻找最优平衡。
 
@@ -110,7 +110,7 @@ $$
 
 因此，在保留重边的多图中，每个顶点恰关联 $1$ 条红边和 $1$ 条蓝边，整张图分解为若干互不相交的红蓝交替环，每条环必然红蓝等数、长度为偶数（若红边与蓝边恰好重合在同一对包上，则形成长度 $2$ 的二环）。删去重复边后，简单图 $H$ 的每个连通分量要么是一条单边，要么是长度 $\ge 4$ 的偶环，**绝不含任何奇环**。
 
-由[第 6 讲](06%20图论与着色.md)的二分图判据，$H$ 可用「上」「下」两色合法二着色。按着色结果把「上」色包全部送入上半部 $B_{k-1}$，把「下」色包全部送入下半部 $B_{k-1}$：
+由[第 6 讲](06-graph-theory-and-coloring.md)的二分图判据，$H$ 可用「上」「下」两色合法二着色。按着色结果把「上」色包全部送入上半部 $B_{k-1}$，把「下」色包全部送入下半部 $B_{k-1}$：
 
 - 由输入对约束，每个输入对 $\{2i,2i+1\}$ 恰有 $1$ 个包进上半部第 $i$ 个入口、$1$ 个包进下半部第 $i$ 个入口；
 - 由输出对约束，每个输出对 $\{2j,2j+1\}$ 恰有 $1$ 个包从上半部第 $j$ 个出口送出、$1$ 个包从下半部第 $j$ 个出口送出。
@@ -235,4 +235,4 @@ $$
 
 ---
 
-[← 上一讲：连通性、树与最小生成树](08%20连通性、树与最小生成树.md) · [返回目录](README.md) · [下一讲：欧拉回路、哈密顿路径与有向图 →](10%20欧拉回路、哈密顿路径与有向图.md)
+[← 上一讲：连通性、树与最小生成树](08-connectivity-trees-and-mst.md) · [返回目录](README.md) · [下一讲：欧拉回路、哈密顿路径与有向图 →](10-euler-hamilton-digraphs-and-planarity.md)

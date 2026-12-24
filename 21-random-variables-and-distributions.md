@@ -21,7 +21,7 @@ aliases:
 
 # 第 21 讲　随机变量与分布
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-21-random-variables/) · 官方教材：[第 17 章 随机变量与分布](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap17/) · 前置：[第 18 讲](18%20从随机实验到概率空间.md)、[第 19 讲](19%20条件概率、全概率和贝叶斯公式.md)、[第 20 讲](20%20独立性.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-21-random-variables/) · 官方教材：[第 17 章 随机变量与分布](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap17/) · 前置：[第 18 讲](18-probability-spaces.md)、[第 19 讲](19-conditional-probability-and-bayes.md)、[第 20 讲](20-independence.md)
 
 前几讲讨论的对象都是事件——每个事件只回答一个「是或否」的问题（是否丢包、是否碰撞、是否患病）。然而在分析真实系统时，我们更常关心具体的数值指标：一批请求中失败了多少次、等到第一个数据包成功传输需要尝试几轮、随机抽检的零件里混进了几个次品。两套系统即便拥有完全相同的单次成功率或平均值，其整体风险也可能相差悬殊——真正决定系统行为的，是随机变量的完整**分布**。
 
@@ -271,4 +271,4 @@ $$
 
 ---
 
-[← 上一讲：独立性](20%20独立性.md) · [返回目录](README.md) · [下一讲：期望与指示变量 →](22%20期望与指示变量.md)
+[← 上一讲：独立性](20-independence.md) · [返回目录](README.md) · [下一讲：期望与指示变量 →](22-expectation-and-indicators.md)

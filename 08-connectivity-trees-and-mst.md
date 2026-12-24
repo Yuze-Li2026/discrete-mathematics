@@ -20,7 +20,7 @@ aliases:
 
 # 第 8 讲　连通性、树与最小生成树
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-8-graph-theory-ii-minimum-spanning-trees/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/) · 前置：[第 2 讲](02%20普通归纳法.md)、[第 6 讲](06%20图论与着色.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-8-graph-theory-ii-minimum-spanning-trees/) · 官方教材：[第 5 章 图论](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap05/) · 前置：[第 2 讲](02-ordinary-induction.md)、[第 6 讲](06-graph-theory-and-coloring.md)
 
 用光缆把 $n$ 座数据中心连成一张互通的网络，任意两座机房之间都铺直连线路成本太高，而只铺「刚好连通、没有冗余环路」的骨干网则最省钱。把机房看作顶点、候选光缆看作带权无向边，核心问题就是：最少需要多少条边才能连通全图？在带权图里，如何挑出一棵总造价最小的生成树，并严格证明不可能更省？
 
@@ -243,4 +243,4 @@ $$
 
 ---
 
-[← 上一讲：匹配与稳定匹配](07%20匹配与稳定匹配.md) · [返回目录](README.md) · [下一讲：通信网络 →](09%20通信网络.md)
+[← 上一讲：匹配与稳定匹配](07-matching-and-stable-marriage.md) · [返回目录](README.md) · [下一讲：通信网络 →](09-communication-networks.md)

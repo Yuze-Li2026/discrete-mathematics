@@ -19,7 +19,7 @@ aliases:
 
 # 第 14 讲　分治递推
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-14-divide-and-conquer-recurrences/) · 官方教材：[第 10 章 递推](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap10/) · 前置：[第 12 讲](12%20有限和与精确计算.md)、[第 13 讲](13%20估和与渐近记号.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-14-divide-and-conquer-recurrences/) · 官方教材：[第 10 章 递推](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap10/) · 前置：[第 12 讲](12-sums-and-closed-forms.md)、[第 13 讲](13-estimating-sums-and-asymptotics.md)
 
 归并排序将长度为 $n$ 的数组一分为二并线性合并，代价满足 $T(n) = 2T(n/2) + n$；Strassen 矩阵乘法把一次矩阵乘法拆成 $7$ 次半规模乘法加二次项加减，满足 $T(n) = 7T(n/2) + n^2$；最坏情况线性时间选择算法（中位数的中位数）则产生不等分的双分支递推 $T(n) = T(\lfloor n/5 \rfloor) + T(\lceil 7n/10 \rceil) + n$。分治递推按比例缩小问题规模，其渐近增长率取决于「每层拆分工作」与「子问题数量膨胀」之间的拉锯。怎样在不逐项展开的前提下，快速且严格地求出等分、不等分乃至带取整与对数驱动项的递推量级？
 
@@ -171,7 +171,7 @@ $$
 
 当递推形式不标准，或者需要写出带具体常数的非渐近不等式时，最可靠的通用武器是**代入法（substitution method）**：先猜测上界形式（显式写出待定常数），再用强归纳法逐项代回递推验证。
 
-如[第 13 讲](13%20估和与渐近记号.md)陷阱二所警告的，归纳假设中绝不能保留 $O(\cdot)$。此外，初学者在代入法中最常碰到的障碍是**归纳假设不够强，差一个低阶项无法闭合**。
+如[第 13 讲](13-estimating-sums-and-asymptotics.md)陷阱二所警告的，归纳假设中绝不能保留 $O(\cdot)$。此外，初学者在代入法中最常碰到的障碍是**归纳假设不够强，差一个低阶项无法闭合**。
 
 以递推 $T(n) = 2 T(\lfloor n/2 \rfloor) + 1$（$n \ge 2$）、$T(1) = 1$ 为例，目标是证明 $T(n) = O(n)$。
 
@@ -277,4 +277,4 @@ $$
 
 ---
 
-[← 上一讲：估和与渐近记号](13%20估和与渐近记号.md) · [返回目录](README.md) · [下一讲：常系数线性递推 →](15%20常系数线性递推.md)
+[← 上一讲：估和与渐近记号](13-estimating-sums-and-asymptotics.md) · [返回目录](README.md) · [下一讲：常系数线性递推 →](15-linear-recurrences.md)

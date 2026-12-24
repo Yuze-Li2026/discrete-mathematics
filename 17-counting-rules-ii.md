@@ -20,7 +20,7 @@ aliases:
 
 # 第 17 讲　计数法则二
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-17-counting-rules-ii/) · 官方教材：[第 11 章 计数法则](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap11/)、[第 12 章 生成函数](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap12/)、[第 13 章 无限集合](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap13/) · 前置：[第 15 讲](15%20常系数线性递推.md)、[第 16 讲](16%20计数法则一.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-17-counting-rules-ii/) · 官方教材：[第 11 章 计数法则](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap11/)、[第 12 章 生成函数](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap12/)、[第 13 章 无限集合](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap13/) · 前置：[第 15 讲](15-linear-recurrences.md)、[第 16 讲](16-counting-rules-i.md)
 
 当问题要求在**不构造具体实例**的前提下证明某种结构必然存在，或者多个约束条件彼此重叠而无法用加法法则拆开，又或者需要直接洞穿一条复杂组合恒等式的本质时，直接双射往往不够用。解决这三类挑战的工具分别是抽屉原理、容斥原理与双计数。随后的补充阅读进一步把计数推进到两个更广阔的领域：用形式幂级数自动编码约束的生成函数，以及用双射与对角线法丈量无限集合的势。
 
@@ -174,7 +174,7 @@ $$
 F(z) - z = (z + z^2) F(z) \implies F(z) = \frac{z}{1 - z - z^2}.
 $$
 
-（若采用平移初值 $a_0 = 1, a_1 = 1$，同样推导得 $A(z) = \frac{1}{1 - z - z^2}$。）将 $\frac{z}{1 - z - z^2}$ 做部分分式拆成 $\frac{c_1}{1 - \phi z} + \frac{c_2}{1 - \hat{\phi} z}$ 再展开等比级数，就能直接还原[第 15 讲](15%20常系数线性递推.md)的比内公式。
+（若采用平移初值 $a_0 = 1, a_1 = 1$，同样推导得 $A(z) = \frac{1}{1 - z - z^2}$。）将 $\frac{z}{1 - z - z^2}$ 做部分分式拆成 $\frac{c_1}{1 - \phi z} + \frac{c_2}{1 - \hat{\phi} z}$ 再展开等比级数，就能直接还原[第 15 讲](15-linear-recurrences.md)的比内公式。
 
 **例三：有上限与奇偶约束的组合编码。** 求 $x + y + z = 7$ 的非负整数解数，其中 $x \le 2$、$y$ 为偶数、$z \le 1$。三个变量的合法取值分别编码为因子 $(1 + t + t^2)$、$\frac{1}{1 - t^2}$ 与 $(1 + t)$，展开后的每一项 $t^x t^y t^z$ 唯一对应一组合法解。于是所求为
 
@@ -278,4 +278,4 @@ $$
 
 ---
 
-[← 上一讲：计数法则一](16%20计数法则一.md) · [返回目录](README.md) · [下一讲：从随机实验到概率空间 →](18%20从随机实验到概率空间.md)
+[← 上一讲：计数法则一](16-counting-rules-i.md) · [返回目录](README.md) · [下一讲：从随机实验到概率空间 →](18-probability-spaces.md)

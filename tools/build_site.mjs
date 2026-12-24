@@ -25,6 +25,34 @@ const PART_EN = {
   '四、离散概率': 'Part IV · Discrete Probability',
 };
 
+const LECTURE_EN = {
+  1: 'Propositions, Quantifiers & Proofs',
+  2: 'Ordinary Induction & Well-Ordering',
+  3: 'Strong/Structural Induction & Invariants',
+  4: 'Divisibility, GCD & Euclidean Algorithm',
+  5: "Modular Arithmetic, Euler's Theorem & RSA",
+  6: 'Graph Theory & Coloring',
+  7: 'Bipartite Matching & Stable Marriage',
+  8: 'Connectivity, Trees & MST',
+  9: 'Communication Networks & Benes Routing',
+  10: 'Euler/Hamilton Paths, Digraphs & Planarity',
+  11: 'Relations, Partial Orders & Scheduling',
+  12: 'Finite Sums & Closed Forms',
+  13: 'Estimating Sums & Asymptotics',
+  14: 'Divide-and-Conquer Recurrences',
+  15: 'Linear Recurrences',
+  16: 'Counting Rules I',
+  17: 'Counting Rules II & Generating Functions',
+  18: 'Probability Spaces',
+  19: "Conditional Probability & Bayes' Rule",
+  20: 'Independence',
+  21: 'Random Variables & Distributions',
+  22: 'Expectation & Indicators',
+  23: 'Variance & Standard Deviation',
+  24: 'Deviation & Tail Bounds',
+  25: "Random Walks & Gambler's Ruin",
+};
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function parseFrontmatter(raw) {
@@ -136,14 +164,15 @@ function discoverDocs() {
   const fileToSlug = new Map();
 
   for (const name of files) {
-    if (name === 'README.md' || name === 'README.en.md' || name === 'LICENSE.md') continue;
+    if (name === 'README.md' || name === 'README.en.md' || name === 'README.zh-CN.md' || name === 'LICENSE.md') continue;
     const { meta, body } = parseFrontmatter(readFileSync(join(ROOT, name), 'utf8'));
-    const m = name.match(/^(\d{2})\s+(.+)\.md$/);
+    const m = name.match(/^(\d{2})[- ](.+)\.md$/);
     if (m) {
       const num = Number(m[1]);
       const slug = `lecture-${m[1]}`;
       fileToSlug.set(name, slug);
-      rawLectures.push({ slug, filename: name, lecture: num, shortTitle: m[2], meta, body });
+      const rawTitle = String(meta.title || m[2]).replace(/^第\s*\d+\s*讲[：:\s　]*/, '').trim();
+      rawLectures.push({ slug, filename: name, lecture: num, shortTitle: rawTitle || m[2], meta, body });
     } else if (name === 'CHEATSHEET.md' || name === 'GLOSSARY.md') {
       const slug = name.slice(0, -3).toLowerCase();
       fileToSlug.set(name, slug);
@@ -155,6 +184,7 @@ function discoverDocs() {
   const lectures = rawLectures.map((d) => {
     const { html, toc } = preRenderMarkdown(d.body, fileToSlug);
     const part = String(d.meta.part || '扩展讲次');
+    const shortEn = LECTURE_EN[d.lecture] || d.shortTitle;
     const plainText = d.body.replace(/```[\s\S]*?```/g, ' ').replace(/[#*`>$_|\\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
     return {
       slug: d.slug,
@@ -162,20 +192,23 @@ function discoverDocs() {
       kind: 'lecture',
       lecture: d.lecture,
       title: String(d.meta.title || d.shortTitle),
+      titleEn: `Lecture ${String(d.lecture).padStart(2, '0')} · ${shortEn}`,
       shortTitle: d.shortTitle,
+      shortTitleEn: shortEn,
       part,
       partEn: PART_EN[part] || part,
       tags: d.meta.tags || [],
       aliases: d.meta.aliases || [],
       exerciseCount: (d.body.match(/^<details>$/gm) || []).length,
       toc,
-      searchText: plainText,
+      searchText: `${shortEn} ${plainText}`,
       html,
     };
   });
 
   const references = rawRefs.map((d) => {
     const { html, toc } = preRenderMarkdown(d.body, fileToSlug);
+    const shortEn = d.slug === 'cheatsheet' ? 'Theorem Cheatsheet' : 'Bilingual Glossary';
     const plainText = d.body.replace(/```[\s\S]*?```/g, ' ').replace(/[#*`>$_|\\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
     return {
       slug: d.slug,
@@ -183,15 +216,16 @@ function discoverDocs() {
       kind: 'reference',
       lecture: null,
       title: String(d.meta.title || d.slug),
+      titleEn: shortEn,
       shortTitle: d.slug === 'cheatsheet' ? '公式与定理速查' : '中英文术语与符号',
-      shortTitleEn: d.slug === 'cheatsheet' ? 'Theorem Cheatsheet' : 'Bilingual Glossary',
+      shortTitleEn: shortEn,
       part: '附录',
       partEn: 'Appendices',
       tags: d.meta.tags || [],
       aliases: d.meta.aliases || [],
       exerciseCount: 0,
       toc,
-      searchText: plainText,
+      searchText: `${shortEn} ${plainText}`,
       html,
     };
   });
@@ -224,7 +258,7 @@ const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"
 `;
 
 const INDEX_HTML = `<!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -233,22 +267,22 @@ const INDEX_HTML = `<!doctype html>
   <meta name="description" content="Complete 25-lecture Chinese study notes for MIT 6.042J Mathematics for Computer Science (Fall 2010), pre-rendered with KaTeX math, Mermaid diagrams, cheatsheet, and glossary." />
   <link rel="canonical" href="https://yuze-li2026.github.io/discrete-mathematics/" />
   <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button id="menu-btn" class="text-btn menu-btn" type="button" aria-label="Contents">目录</button>
+      <button id="menu-btn" class="text-btn menu-btn" type="button" aria-label="Contents">☰</button>
       <a class="book-title" href="#/contents">
         <span class="book-num">MIT 6.042J</span>
         <span class="book-sep">·</span>
-        <span data-i18n="bookName">计算机科学数学</span>
+        <span data-i18n="bookName">Discrete Mathematics</span>
       </a>
     </div>
     <div class="topbar-right">
-      <button id="search-open" class="text-btn" type="button" data-i18n="searchBtn">搜索</button>
+      <button id="search-open" class="text-btn" type="button" data-i18n="searchBtn">Search</button>
       <span class="dot">·</span>
-      <button id="lang-btn" class="text-btn" type="button">EN</button>
+      <button id="lang-btn" class="text-btn" type="button">中文</button>
       <span class="dot">·</span>
       <button id="theme-btn" class="text-btn" type="button" aria-label="Theme">◐</button>
       <span class="dot">·</span>
@@ -259,7 +293,7 @@ const INDEX_HTML = `<!doctype html>
   <div class="shell">
     <aside id="sidebar" class="sidebar" aria-label="Table of contents">
       <div class="side-meta">
-        <span data-i18n="contentsLabel">目录</span>
+        <span data-i18n="contentsLabel">Contents</span>
         <span id="progress-text" class="mono">0 / 25</span>
       </div>
       <nav id="nav-tree"></nav>
@@ -268,26 +302,27 @@ const INDEX_HTML = `<!doctype html>
     <main id="content" class="content" tabindex="-1"></main>
 
     <aside class="toc-rail" aria-label="On this page">
-      <div class="toc-head" data-i18n="tocTitle">本节纲要</div>
+      <div class="toc-head" data-i18n="tocTitle">On This Page</div>
       <nav id="toc-nav"></nav>
     </aside>
   </div>
 
   <dialog id="search-modal" class="search-modal">
     <div class="search-head">
-      <input id="search-input" type="search" autocomplete="off" placeholder="搜索讲次、定理、术语或关键词…" />
+      <input id="search-input" type="search" autocomplete="off" placeholder="Search lectures, theorems, terms…" />
       <form method="dialog"><button class="text-btn" aria-label="Close">✕</button></form>
     </div>
     <div id="search-results" class="search-results"></div>
   </dialog>
 
   <script defer src="./vendor/mermaid.min.js"></script>
-  <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./app.js?v=3"></script>
 </body>
 </html>
 `;
 
 const STYLES_CSS = `:root {
+  color-scheme: light;
   --bg: #faf9f5;
   --surface: #ffffff;
   --tint: #f3f0e8;
@@ -302,18 +337,22 @@ const STYLES_CSS = `:root {
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 [data-theme="dark"] {
-  --bg: #121418;
-  --surface: #181b21;
-  --tint: #1b1f27;
-  --rule: #282d37;
-  --ink: #e7e5e0;
-  --ink-2: #a8a39b;
-  --ink-3: #78736b;
-  --accent: #8fb4e8;
+  color-scheme: dark;
+  --bg: #111317;
+  --surface: #161920;
+  --tint: #1b202a;
+  --rule: #252b36;
+  --ink: #e6e4de;
+  --ink-2: #9ca3af;
+  --ink-3: #6b7280;
+  --accent: #7ea8e8;
   --burgundy: #e09f6d;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 99px; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -544,289 +583,7 @@ a:hover { text-decoration-color: currentColor; }
 }
 `;
 
-const APP_JS = `const K_DONE = 'dm6042_done_v1';
-const K_THEME = 'dm6042_theme_v1';
-const K_LANG = 'dm6042_lang_v1';
-
-const I18N = {
-  zh: {
-    bookName: '计算机科学数学',
-    searchBtn: '搜索',
-    contentsLabel: '目录',
-    tocTitle: '本节纲要',
-    coverTitle: 'MIT 6.042J · 计算机科学数学',
-    coverDesc: 'MIT 6.042J / 18.062J（Fall 2010）25 讲中文学习讲义，配套公式速查与双语术语表。',
-    startRead: '从第 01 讲开始 →',
-    cheatsheet: '公式速查表',
-    glossary: '术语与符号',
-    appendices: '附录',
-    expandAll: '展开解答',
-    collapseAll: '折叠解答',
-    markDone: '标记已读',
-    markedDone: '✓ 已读',
-    source: 'GitHub',
-    prev: '上一讲',
-    next: '下一讲',
-    contents: '目录',
-    searchPh: '搜索讲次、定理、术语或正文…',
-    noMatch: '无匹配结果',
-  },
-  en: {
-    bookName: 'Discrete Mathematics',
-    searchBtn: 'Search',
-    contentsLabel: 'Contents',
-    tocTitle: 'On This Page',
-    coverTitle: 'MIT 6.042J · Mathematics for Computer Science',
-    coverDesc: '25 Chinese self-study lectures following MIT 6.042J (Fall 2010), with theorem cheatsheet and bilingual glossary.',
-    startRead: 'Start Lecture 01 →',
-    cheatsheet: 'Cheatsheet',
-    glossary: 'Glossary',
-    appendices: 'Appendices',
-    expandAll: 'Expand Solutions',
-    collapseAll: 'Collapse Solutions',
-    markDone: 'Mark Read',
-    markedDone: '✓ Read',
-    source: 'GitHub',
-    prev: 'Previous',
-    next: 'Next',
-    contents: 'Contents',
-    searchPh: 'Search lectures, theorems, terms…',
-    noMatch: 'No matches',
-  },
-};
-
-let book = null;
-let allDocs = [];
-let bySlug = new Map();
-let doneSet = new Set(JSON.parse(localStorage.getItem(K_DONE) || '[]'));
-let lang = localStorage.getItem(K_LANG) || 'zh';
-let theme = localStorage.getItem(K_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-const t = (k) => (I18N[lang] || I18N.zh)[k] || k;
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem(K_THEME, theme);
-  if (window.mermaid) {
-    mermaid.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'loose' });
-  }
-}
-
-function applyLang() {
-  localStorage.setItem(K_LANG, lang);
-  document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN' : '中文';
-  document.getElementById('search-input').placeholder = t('searchPh');
-  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-}
-
-function updateProgress() {
-  const done = book.lectures.filter((d) => doneSet.has(d.slug)).length;
-  document.getElementById('progress-text').textContent = \`\${done} / \${book.lectures.length}\`;
-}
-
-function renderSidebar(activeSlug) {
-  const groups = new Map();
-  for (const d of book.lectures) {
-    const key = lang === 'en' ? d.partEn : d.part;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(d);
-  }
-  let html = \`<div class="nav-group"><a class="nav-link \${activeSlug === 'contents' ? 'active' : ''}" href="#/contents"><span class="nav-idx">00</span><span>\${t('contents')}</span></a></div>\`;
-  for (const [partName, items] of groups) {
-    html += \`<div class="nav-group"><div class="nav-group-label">\${esc(partName)}</div>\`;
-    for (const d of items) {
-      html += \`<a class="nav-link \${activeSlug === d.slug ? 'active' : ''}" href="#/doc/\${d.slug}">
-        <span class="nav-idx">\${String(d.lecture).padStart(2, '0')}</span>
-        <span>\${esc(d.shortTitle)}</span>
-        \${doneSet.has(d.slug) ? '<span class="nav-check">✓</span>' : ''}
-      </a>\`;
-    }
-    html += '</div>';
-  }
-  html += \`<div class="nav-group"><div class="nav-group-label">\${t('appendices')}</div>\`;
-  for (const r of book.references) {
-    html += \`<a class="nav-link \${activeSlug === r.slug ? 'active' : ''}" href="#/doc/\${r.slug}">
-      <span class="nav-idx">§</span>
-      <span>\${esc(lang === 'en' ? r.shortTitleEn : r.shortTitle)}</span>
-    </a>\`;
-  }
-  html += '</div>';
-  document.getElementById('nav-tree').innerHTML = html;
-}
-
-function renderContents() {
-  renderSidebar('contents');
-  document.getElementById('toc-nav').innerHTML = '';
-  const groups = new Map();
-  for (const d of book.lectures) {
-    if (!groups.has(d.part)) groups.set(d.part, { partEn: d.partEn, items: [] });
-    groups.get(d.part).items.push(d);
-  }
-  let partsHtml = '';
-  for (const [partZh, g] of groups) {
-    const head = lang === 'en' ? g.partEn : partZh;
-    const sub = lang === 'en' ? partZh : g.partEn;
-    partsHtml += \`<section class="part-block">
-      <h2>\${esc(head)}<span class="part-en">\${esc(sub)}</span></h2>
-      <ul class="toc-list">
-        \${g.items.map((d) => \`<li><a href="#/doc/\${d.slug}"><span class="num">\${String(d.lecture).padStart(2, '0')}</span><span>\${esc(d.shortTitle)}</span>\${doneSet.has(d.slug) ? '<span class="nav-check">✓</span>' : ''}</a></li>\`).join('')}
-      </ul>
-    </section>\`;
-  }
-  document.getElementById('content').innerHTML = \`
-    <header class="cover-head">
-      <h1>\${t('coverTitle')}</h1>
-      <p>\${t('coverDesc')}</p>
-      <div class="cover-links">
-        <a href="#/doc/lecture-01">\${t('startRead')}</a>
-        <a href="#/doc/cheatsheet">\${t('cheatsheet')}</a>
-        <a href="#/doc/glossary">\${t('glossary')}</a>
-      </div>
-    </header>
-    <div class="plate-wrap"><img src="./assets/mit-6042j-map.svg" alt="MIT 6.042J Course Map" /></div>
-    \${partsHtml}
-  \`;
-  document.title = 'MIT 6.042J · Discrete Mathematics';
-}
-
-async function renderMermaidBlocks() {
-  if (!window.mermaid) return;
-  mermaid.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'loose' });
-  const nodes = [...document.querySelectorAll('.mermaid')];
-  for (let i = 0; i < nodes.length; i++) {
-    const el = nodes[i];
-    const src = el.textContent;
-    try {
-      const { svg } = await mermaid.render(\`mmd_\${Date.now()}_\${i}\`, src);
-      el.innerHTML = svg;
-    } catch {}
-  }
-}
-
-async function renderDoc(slug) {
-  const doc = bySlug.get(slug);
-  if (!doc) { renderContents(); return; }
-  renderSidebar(slug);
-
-  const idx = book.lectures.findIndex((d) => d.slug === slug);
-  const prev = idx > 0 ? book.lectures[idx - 1] : null;
-  const next = idx >= 0 && idx < book.lectures.length - 1 ? book.lectures[idx + 1] : null;
-  const isDone = doneSet.has(doc.slug);
-  const ghUrl = \`https://github.com/Yuze-Li2026/discrete-mathematics/blob/main/\${encodeURIComponent(doc.filename)}\`;
-
-  document.getElementById('content').innerHTML = \`
-    <div class="doc-bar">
-      <span>\${esc(lang === 'en' ? doc.partEn : doc.part)}</span>
-      <div class="doc-bar-actions">
-        \${doc.exerciseCount > 0 ? \`<button id="sol-btn" type="button">\${t('expandAll')}</button>\` : ''}
-        \${doc.kind === 'lecture' ? \`<button id="done-btn" class="\${isDone ? 'done' : ''}" type="button">\${isDone ? t('markedDone') : t('markDone')}</button>\` : ''}
-        <a href="\${ghUrl}" target="_blank" rel="noopener">\${t('source')} ↗</a>
-      </div>
-    </div>
-    <article class="prose">\${doc.html}</article>
-    <nav class="pager">
-      \${prev ? \`<a href="#/doc/\${prev.slug}"><small>← \${t('prev')}</small>\${String(prev.lecture).padStart(2, '0')} · \${esc(prev.shortTitle)}</a>\` : \`<a href="#/contents"><small>←</small>\${t('contents')}</a>\`}
-      \${next ? \`<a href="#/doc/\${next.slug}" style="text-align:right;"><small>\${t('next')} →</small>\${String(next.lecture).padStart(2, '0')} · \${esc(next.shortTitle)}</a>\` : \`<a href="#/doc/cheatsheet" style="text-align:right;"><small>\${t('appendices')} →</small>\${t('cheatsheet')}</a>\`}
-    </nav>
-  \`;
-
-  document.getElementById('toc-nav').innerHTML = doc.toc
-    .map((h) => \`<a class="toc-a l\${h.level}" href="javascript:void(0)" data-id="\${h.id}">\${esc(h.text)}</a>\`)
-    .join('');
-  document.querySelectorAll('.toc-a').forEach((a) => {
-    a.addEventListener('click', () => document.getElementById(a.dataset.id)?.scrollIntoView({ behavior: 'smooth' }));
-  });
-
-  const doneBtn = document.getElementById('done-btn');
-  if (doneBtn) {
-    doneBtn.addEventListener('click', () => {
-      if (doneSet.has(doc.slug)) doneSet.delete(doc.slug);
-      else doneSet.add(doc.slug);
-      localStorage.setItem(K_DONE, JSON.stringify([...doneSet]));
-      doneBtn.classList.toggle('done', doneSet.has(doc.slug));
-      doneBtn.textContent = doneSet.has(doc.slug) ? t('markedDone') : t('markDone');
-      updateProgress();
-      renderSidebar(doc.slug);
-    });
-  }
-
-  const solBtn = document.getElementById('sol-btn');
-  if (solBtn) {
-    let open = false;
-    solBtn.addEventListener('click', () => {
-      open = !open;
-      document.querySelectorAll('.prose details').forEach((el) => { el.open = open; });
-      solBtn.textContent = open ? t('collapseAll') : t('expandAll');
-    });
-  }
-
-  document.title = \`\${doc.title} · MIT 6.042J\`;
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  await renderMermaidBlocks();
-}
-
-function route() {
-  document.getElementById('sidebar').classList.remove('open');
-  const m = (location.hash || '#/contents').match(/^#\\/doc\\/([a-z0-9-]+)$/);
-  if (m) renderDoc(m[1]);
-  else renderContents();
-}
-
-function setupSearch() {
-  const modal = document.getElementById('search-modal');
-  const input = document.getElementById('search-input');
-  const box = document.getElementById('search-results');
-
-  const openSearch = () => { modal.showModal(); input.focus(); input.select(); run(); };
-  const run = () => {
-    const q = input.value.trim().toLowerCase();
-    const hits = [];
-    for (const d of allDocs) {
-      if (!q) { hits.push({ d, snip: '' }); continue; }
-      const hTitle = \`\${d.title} \${d.shortTitle} \${(d.tags || []).join(' ')} \${(d.aliases || []).join(' ')}\`.toLowerCase();
-      const idx = d.searchText.toLowerCase().indexOf(q);
-      if (hTitle.includes(q) || idx !== -1) {
-        const snip = idx !== -1 ? d.searchText.slice(Math.max(0, idx - 32), idx + 90) : '';
-        hits.push({ d, snip, score: hTitle.includes(q) ? 2 : 1 });
-      }
-    }
-    hits.sort((a, b) => (b.score || 0) - (a.score || 0));
-    box.innerHTML = hits.length
-      ? hits.slice(0, 14).map(({ d, snip }) => \`<a class="hit" href="#/doc/\${d.slug}"><div class="hit-title">\${esc(d.title)}</div>\${snip ? \`<div class="hit-snip">…\${esc(snip)}…</div>\` : ''}</a>\`).join('')
-      : \`<div class="hit"><div class="hit-snip">\${t('noMatch')}</div></div>\`;
-  };
-
-  document.getElementById('search-open').addEventListener('click', openSearch);
-  input.addEventListener('input', run);
-  box.addEventListener('click', () => modal.close());
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && !modal.open && document.activeElement.tagName !== 'INPUT') {
-      e.preventDefault();
-      openSearch();
-    }
-  });
-}
-
-async function init() {
-  applyTheme();
-  applyLang();
-  const res = await fetch('./data/book.json?v=2');
-  book = await res.json();
-  allDocs = [...book.lectures, ...book.references];
-  for (const d of allDocs) bySlug.set(d.slug, d);
-
-  updateProgress();
-  setupSearch();
-  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-  document.getElementById('theme-btn').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); route(); });
-  document.getElementById('lang-btn').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); route(); });
-  window.addEventListener('hashchange', route);
-  route();
-}
-
-init();
-`;
+const APP_JS = readFileSync(join(ROOT, 'tools', 'app-client.js'), 'utf8');
 
 function buildLlms(lectures) {
   const lines = [

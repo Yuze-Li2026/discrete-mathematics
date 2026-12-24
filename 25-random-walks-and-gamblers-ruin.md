@@ -19,7 +19,7 @@ aliases:
 
 # 第 25 讲　随机游走与赌徒破产
 
-> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-25-random-walks/) · 官方教材：[第 20 章 随机游走](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap20/) · 前置：[第 6 讲](06%20图论与着色.md)、[第 15 讲](15%20常系数线性递推.md)、[第 23 讲](23%20期望的应用、方差与标准差.md)
+> 对应原课：[MIT OCW 视频](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-25-random-walks/) · 官方教材：[第 20 章 随机游走](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/mit6_042jf10_chap20/) · 前置：[第 6 讲](06-graph-theory-and-coloring.md)、[第 15 讲](15-linear-recurrences.md)、[第 23 讲](23-variance-and-standard-deviation.md)
 
 一名赌徒带着 $i$ 元走进赌场，每局独立押注 $1$ 元，赢的概率为 $p$、输的概率为 $q=1-p$，直到输光（到达 $0$ 元，破产）或攒够目标 $N$ 元才离开。如果赌场仅凭微弱规则把赌徒的胜率压低到 $49\%$（自己占 $51\%$），这看似不起眼的 $1\%$ 差距在大额目标下会放大到什么程度？把一维直线上的随机移动推广到任意有向图，让「随机冲浪者」在网页超链接之间游走，又如何自然地定义出衡量网页重要性的 **PageRank**？
 
@@ -40,7 +40,7 @@ $$
 \Pr(T>kN)\le (1-p^N)^k \qquad (k=0,1,2,\ldots).
 $$
 
-因为 $0 < 1-p^N < 1$，令 $k\to\infty$ 得 $\Pr(T=\infty)=0$，即必然吸收。再由[第 23 讲](23%20期望的应用、方差与标准差.md)的尾概率期望公式与 $\Pr(T>m)$ 的单调非增性，把每 $N$ 项归为一组：
+因为 $0 < 1-p^N < 1$，令 $k\to\infty$ 得 $\Pr(T=\infty)=0$，即必然吸收。再由[第 23 讲](23-variance-and-standard-deviation.md)的尾概率期望公式与 $\Pr(T>m)$ 的单调非增性，把每 $N$ 项归为一组：
 
 $$
 t_i=\sum_{m=0}^{\infty}\Pr(T>m)=\sum_{k=0}^{\infty}\sum_{r=0}^{N-1}\Pr(T>kN+r)\le\sum_{k=0}^{\infty}N\,(1-p^N)^k=\frac{N}{p^N}<\infty.
@@ -87,7 +87,7 @@ $$
 i=\mathbb{E}[X_T]=N\cdot u_i+0\cdot(1-u_i)\implies u_i=\frac{i}{N}.
 $$
 
-**期望吸收时间 $t_i$。** 将 $t_i=1+\frac{1}{2}(t_{i-1}+t_{i+1})$ 改写为二阶差分方程（对应[第 15 讲](15%20常系数线性递推.md)的非齐次线性递推）：
+**期望吸收时间 $t_i$。** 将 $t_i=1+\frac{1}{2}(t_{i-1}+t_{i+1})$ 改写为二阶差分方程（对应[第 15 讲](15-linear-recurrences.md)的非齐次线性递推）：
 
 $$
 (t_{i+1}-t_i)-(t_i-t_{i-1})=-2 \qquad (1\le i\le N-1).
@@ -199,7 +199,7 @@ $$
 
 是该游走的一个平稳分布。
 
-**证明。** 首先由[第 6 讲](06%20图论与着色.md)的握手定理 $\sum_{v\in V}\deg(v)=2\lvert E\rvert$，确有 $\sum_{v\in V}\pi(v)=1$ 且 $\pi(v)\ge 0$。其次，对任意顶点 $v\in V$ 检验平衡方程：
+**证明。** 首先由[第 6 讲](06-graph-theory-and-coloring.md)的握手定理 $\sum_{v\in V}\deg(v)=2\lvert E\rvert$，确有 $\sum_{v\in V}\pi(v)=1$ 且 $\pi(v)\ge 0$。其次，对任意顶点 $v\in V$ 检验平衡方程：
 
 $$
 \sum_{u:\,uv\in E}\pi(u)\,p(u\to v)=\sum_{u:\,uv\in E}\frac{\deg(u)}{2\lvert E\rvert}\cdot\frac{1}{\deg(u)}=\sum_{u:\,uv\in E}\frac{1}{2\lvert E\rvert}=\frac{\deg(v)}{2\lvert E\rvert}=\pi(v).
@@ -352,4 +352,4 @@ $$
 
 ---
 
-[← 上一讲：偏差与尾概率](24%20偏差与尾概率.md) · [返回目录](README.md)
+[← 上一讲：偏差与尾概率](24-deviation-and-tail-bounds.md) · [返回目录](README.md)
