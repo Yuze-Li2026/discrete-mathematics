@@ -473,8 +473,8 @@ a:hover { text-decoration: underline; }
 .stat-chip strong { color: var(--accent); font-family: var(--font-mono); }
 
 .map-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  padding: 16px; margin-bottom: 24px; box-shadow: var(--shadow);
+  background: #fcfbf9; border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; margin-bottom: 24px; box-shadow: var(--shadow);
 }
 .map-card img { width: 100%; height: auto; display: block; border-radius: 6px; }
 
