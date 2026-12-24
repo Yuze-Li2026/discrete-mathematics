@@ -1,4 +1,4 @@
-name: CI — Markdown, Math Verifier & Reader Build
+name: CI — Markdown, Math Verifier & Zero-CDN Reader Build
 
 on:
   push:
@@ -11,21 +11,19 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-
       - name: Lint Markdown, YAML frontmatter, MathJax, Mermaid & links
         run: python tools/check_docs.py
-
       - name: Run numerical & theorem verification suite across all lectures
         run: python tools/verify_math.py
-
-      - name: Build static KaTeX/Mermaid online reader & verify output
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install build-time KaTeX/Marked/Mermaid and pre-render zero-CDN site
         run: |
-          python tools/build_site.py --out _site
-          python -c "import json, xml.etree.ElementTree as ET; d=json.load(open('_site/data/book.json', encoding='utf-8')); assert len(d['lectures']) >= 25; ET.parse('_site/favicon.svg'); print('Site verified:', d['stats'])"
+          npm install --no-save --no-audit --no-fund katex marked mermaid
+          node tools/build_site.mjs --out _site
+          node -e "import('node:fs').then(fs => { const d=JSON.parse(fs.readFileSync('_site/data/book.json','utf8')); const html=fs.readFileSync('_site/index.html','utf8'); if (d.lectures.length < 25 || html.includes('jsdelivr') || !d.lectures[0].html.includes('katex')) process.exit(1); console.log('Zero-CDN pre-rendered book OK:', d.lectures.length, 'lectures'); })"
