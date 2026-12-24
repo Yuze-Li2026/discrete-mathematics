@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420">
+<rect x="1" y="1" width="1118" height="418" rx="10" fill="#fcfbf9" stroke="#e4ded3" stroke-width="1.5"/>
+<rect x="1" y="1" width="1118" height="56" rx="10" fill="#ffffff"/>
+<rect x="1" y="45" width="1118" height="12" fill="#ffffff"/>
+<line x1="1" y1="57" x2="1119" y2="57" stroke="#e4ded3" stroke-width="1.2"/>
+<rect x="24" y="15" width="26" height="26" rx="5" fill="#1b3b6f"/>
+<text x="37" y="33.5" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-style="italic" font-weight="700" font-size="15.5" fill="#ffffff">∀</text>
+<text x="60" y="29" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="15.5" fill="#1c1917">MIT 6.042J · Mathematics for Computer Science (Fall 2010)</text>
+<text x="60" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78716c">离散数学中文自学讲义 · 25 讲完整推导、例题、练习、速查表与 Python 自动校验</text>
+<rect x="937.3" y="18" width="158.7" height="22" rx="4" fill="#f4f1ea" stroke="#e4ded3" stroke-width="1"/>
+<text x="1016.6" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#0f766e">22 MERMAID + VERIFIER</text>
+<rect x="851.0" y="18" width="78.3" height="22" rx="4" fill="#f4f1ea" stroke="#e4ded3" stroke-width="1"/>
+<text x="890.1" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#9a3412">4 MODULES</text>
+<rect x="751.3" y="18" width="91.7" height="22" rx="4" fill="#f4f1ea" stroke="#e4ded3" stroke-width="1"/>
+<text x="797.1" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#1b3b6f">25 LECTURES</text>
+<rect x="26" y="78" width="252" height="270" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.2"/>
+<rect x="26" y="78" width="252" height="3.5" rx="2" fill="#1b3b6f"/>
+<text x="39" y="99" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#1b3b6f">MODULE I · L01–L05</text>
+<text x="39" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="700" font-size="13.5" fill="#1c1917">证明与数论</text>
+<text x="39" y="131" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-style="italic" font-size="10.8" fill="#78716c">Proofs &amp; Number Theory</text>
+<line x1="39" y1="140" x2="265" y2="140" stroke="#e4ded3" stroke-width="1"/>
+<text x="39" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">01  Propositional Logic &amp; Proof Strategies</text>
+<text x="39" y="195" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">02  Induction &amp; Well-Ordering Principle</text>
+<text x="39" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">03  Strong/Structural Induction &amp; Invariants</text>
+<text x="39" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">04  GCD, Euclidean Algorithm &amp; Bezout</text>
+<text x="39" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">05  Modular Arithmetic &amp; RSA Cryptosystem</text>
+<line x1="281" y1="213.0" x2="291" y2="213.0" stroke="#cfc7b8" stroke-width="1.5"/>
+<polygon points="295,213.0 289,209.5 289,216.5" fill="#cfc7b8"/>
+<rect x="298" y="78" width="252" height="270" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.2"/>
+<rect x="298" y="78" width="252" height="3.5" rx="2" fill="#0f766e"/>
+<text x="311" y="99" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#0f766e">MODULE II · L06–L11</text>
+<text x="311" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="700" font-size="13.5" fill="#1c1917">图论与算法</text>
+<text x="311" y="131" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-style="italic" font-size="10.8" fill="#78716c">Graph Theory &amp; Algorithms</text>
+<line x1="311" y1="140" x2="537" y2="140" stroke="#e4ded3" stroke-width="1"/>
+<text x="311" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">06  Graph Coloring &amp; Bipartite Graphs</text>
+<text x="311" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">07  Matching &amp; Gale-Shapley Stable Marriage</text>
+<text x="311" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">08  Connectivity, Trees &amp; Minimum Spanning Tree</text>
+<text x="311" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">09  Communication Networks &amp; Benes Routing</text>
+<text x="311" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">10  Euler/Hamiltonian Paths &amp; Planar Graphs</text>
+<text x="311" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">11  Relations, Partial Orders &amp; Scheduling</text>
+<line x1="553" y1="213.0" x2="563" y2="213.0" stroke="#cfc7b8" stroke-width="1.5"/>
+<polygon points="567,213.0 561,209.5 561,216.5" fill="#cfc7b8"/>
+<rect x="570" y="78" width="252" height="270" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.2"/>
+<rect x="570" y="78" width="252" height="3.5" rx="2" fill="#b45309"/>
+<text x="583" y="99" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#b45309">MODULE III · L12–L17</text>
+<text x="583" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="700" font-size="13.5" fill="#1c1917">求和、递推与计数</text>
+<text x="583" y="131" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-style="italic" font-size="10.8" fill="#78716c">Sums, Recurrences &amp; Counting</text>
+<line x1="583" y1="140" x2="809" y2="140" stroke="#e4ded3" stroke-width="1"/>
+<text x="583" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">12  Finite Sums &amp; Perturbation Method</text>
+<text x="583" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">13  Integral Bounds, Harmonic &amp; Asymptotics</text>
+<text x="583" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">14  Divide-and-Conquer &amp; Akra-Bazzi</text>
+<text x="583" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">15  Linear Recurrences &amp; Characteristic Roots</text>
+<text x="583" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">16  Counting Rules I (Bijection / Pigeonhole)</text>
+<text x="583" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">17  Counting Rules II, Generating Funcs &amp; ∞</text>
+<line x1="825" y1="213.0" x2="835" y2="213.0" stroke="#cfc7b8" stroke-width="1.5"/>
+<polygon points="839,213.0 833,209.5 833,216.5" fill="#cfc7b8"/>
+<rect x="842" y="78" width="252" height="270" rx="6" fill="#ffffff" stroke="#e4ded3" stroke-width="1.2"/>
+<rect x="842" y="78" width="252" height="3.5" rx="2" fill="#9a3412"/>
+<text x="855" y="99" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.5" fill="#9a3412">MODULE IV · L18–L25</text>
+<text x="855" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="700" font-size="13.5" fill="#1c1917">离散概率</text>
+<text x="855" y="131" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-style="italic" font-size="10.8" fill="#78716c">Discrete Probability</text>
+<line x1="855" y1="140" x2="1081" y2="140" stroke="#e4ded3" stroke-width="1"/>
+<text x="855" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">18–19  Probability Spaces &amp; Bayes&#x27; Rule</text>
+<text x="855" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">20–21  Independence &amp; Random Variables</text>
+<text x="855" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">22     Expectation &amp; Indicator Variables</text>
+<text x="855" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">23     Variance &amp; Standard Deviation</text>
+<text x="855" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">24     Markov, Chebyshev &amp; Chernoff Bounds</text>
+<text x="855" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.3" fill="#57534e">25     Random Walks, Gambler&#x27;s Ruin &amp; PageRank</text>
+<rect x="26" y="364" width="1068" height="38" rx="6" fill="#f4f1ea" stroke="#e4ded3" stroke-width="1"/>
+<text x="560" y="387" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10.5" fill="#57534e">Includes: CHEATSHEET.md  ·  GLOSSARY.md  ·  tools/check_docs.py (30 MD linted)  ·  tools/verify_math.py (all 25 lectures verified)</text>
+</svg>

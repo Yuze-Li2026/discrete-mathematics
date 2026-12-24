@@ -14,6 +14,8 @@ aliases:
 
 Complete, self-contained Chinese self-study lecture notes and exercises for **MIT 6.042J / 18.062J: Mathematics for Computer Science (Fall 2010)**, covering all **25 lectures** with proofs, worked examples, common pitfalls, collapsible exercise solutions, Mermaid diagrams, and MIT OCW lecture links.
 
+![MIT 6.042J 4-Module Course Map](assets/mit-6042j-map.svg)
+
 ## Four Core Modules (25 Lectures)
 
 1. **Proofs & Number Theory (Lectures 01–05)**: Propositional Logic, Quantifiers, Induction, Strong & Structural Induction, State Machine Invariants, Divisibility, Euclidean Algorithm, Bezout's Identity, Modular Arithmetic, and RSA Cryptography.
