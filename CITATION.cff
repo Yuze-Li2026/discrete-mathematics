@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these MIT 6.042J Chinese study notes or verification scripts, please cite this repository alongside MIT OCW 6.042J (Fall 2010)."
+type: dataset
+title: "Discrete Mathematics — MIT 6.042J (Fall 2010) Chinese Study Notes & Online Reader"
+authors:
+  - family-names: Li
+    given-names: Yuze
+repository-code: "https://github.com/Yuze-Li2026/discrete-mathematics"
+url: "https://yuze-li2026.github.io/discrete-mathematics/"
+license: CC-BY-NC-SA-4.0
+keywords:
+  - discrete-mathematics
+  - mit-6-042j
+  - graph-theory
+  - number-theory
+  - combinatorics
+  - probability
+  - study-notes

@@ -10,9 +10,13 @@ aliases:
 
 # Discrete Mathematics — MIT 6.042J (Fall 2010) Chinese Study Notes
 
-> [中文完整目录](README.md) · **English Overview**
+> [中文完整目录](README.md) · **English Overview** · [Online Interactive Reader (GitHub Pages)](https://yuze-li2026.github.io/discrete-mathematics/)
 
-Complete, self-contained Chinese self-study lecture notes and exercises for **MIT 6.042J / 18.062J: Mathematics for Computer Science (Fall 2010)**, covering all **25 lectures** with proofs, worked examples, common pitfalls, collapsible exercise solutions, Mermaid diagrams, and MIT OCW lecture links.
+[![Online Reader](https://img.shields.io/badge/Online%20Reader-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/discrete-mathematics/)
+[![CI](https://github.com/Yuze-Li2026/discrete-mathematics/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/discrete-mathematics/actions/workflows/ci.yml)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-1b3b6f.svg)](LICENSE.md)
+
+Complete, self-contained Chinese self-study lecture notes and exercises for **MIT 6.042J / 18.062J: Mathematics for Computer Science (Fall 2010)**, covering all **25 lectures** with proofs, worked examples, common pitfalls, collapsible exercise solutions, Mermaid diagrams, and MIT OCW lecture links. Read directly in your browser via the zero-install [Online KaTeX & Mermaid Reader](https://yuze-li2026.github.io/discrete-mathematics/).
 
 ![MIT 6.042J 4-Module Course Map](assets/mit-6042j-map.svg)
 

@@ -1,0 +1,31 @@
+name: CI — Markdown, Math Verifier & Reader Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Lint Markdown, YAML frontmatter, MathJax, Mermaid & links
+        run: python tools/check_docs.py
+
+      - name: Run numerical & theorem verification suite across all lectures
+        run: python tools/verify_math.py
+
+      - name: Build static KaTeX/Mermaid online reader & verify output
+        run: |
+          python tools/build_site.py --out _site
+          python -c "import json, xml.etree.ElementTree as ET; d=json.load(open('_site/data/book.json', encoding='utf-8')); assert len(d['lectures']) >= 25; ET.parse('_site/favicon.svg'); print('Site verified:', d['stats'])"

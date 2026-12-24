@@ -13,9 +13,14 @@ aliases:
 
 # 离散数学 · MIT 6.042J 中文讲义
 
-> **中文** · [English](README.en.md)
+> **中文** · [English](README.en.md) · [在线交互式讲义阅读器 (GitHub Pages)](https://yuze-li2026.github.io/discrete-mathematics/)
 
-基于 MIT OpenCourseWare《计算机科学数学》（6.042J / 18.062J，2010 年秋季）整理的中文自学讲义，完整覆盖原课全部 25 讲，并将官方教材中的状态机、生成函数与无限集合并入对应讲次。全书围绕**证明与数论**、**图论与算法**、**求和、递推与计数**以及**离散概率**四大模块展开。
+[![Online Reader](https://img.shields.io/badge/Online%20Reader-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/discrete-mathematics/)
+[![CI](https://github.com/Yuze-Li2026/discrete-mathematics/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/discrete-mathematics/actions/workflows/ci.yml)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-1b3b6f.svg)](LICENSE.md)
+[![Lectures: 25](https://img.shields.io/badge/MIT%206.042J-25%20Lectures-9a3412.svg)](#课程目录)
+
+基于 MIT OpenCourseWare《计算机科学数学》（6.042J / 18.062J，2010 年秋季）整理的中文自学讲义，完整覆盖原课全部 25 讲，并将官方教材中的状态机、生成函数与无限集合并入对应讲次。全书围绕**证明与数论**、**图论与算法**、**求和、递推与计数**以及**离散概率**四大模块展开。支持零安装[在线 KaTeX + Mermaid 阅读器](https://yuze-li2026.github.io/discrete-mathematics/)（含全文搜索、目录导航、进度追踪与一键展开练习解答）。
 
 ![MIT 6.042J 4-Module Course Map](assets/mit-6042j-map.svg)
 
