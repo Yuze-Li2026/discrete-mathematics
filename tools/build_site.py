@@ -187,10 +187,10 @@ INDEX_HTML = """<!doctype html>
           <small data-i18n="subtitle">离散数学讲义</small>
         </span>
       </a>
-      <nav class="eco-crumbs" aria-label="Curriculum ecosystem">
-        <a href="https://yuze-li2026.github.io/" target="_blank" rel="noopener">Yuze Li Hub</a>
+      <nav class="eco-crumbs" aria-label="Links">
+        <a href="https://yuze-li2026.github.io/" target="_blank" rel="noopener">Yuze Li</a>
         <span>/</span>
-        <a href="https://yuze-li2026.github.io/linear-algebra-map/" target="_blank" rel="noopener">18.06 Linear Algebra</a>
+        <a href="https://yuze-li2026.github.io/linear-algebra-map/" target="_blank" rel="noopener">18.06</a>
         <span>/</span>
         <a href="https://yuze-li2026.github.io/machine-learning-dojo/" target="_blank" rel="noopener">ML Dojo</a>
       </nav>
@@ -626,12 +626,8 @@ const I18N = {
     next: '下一讲',
     backOverview: '返回课程总览',
     editOnGithub: 'GitHub 源文件',
-    heroTitle: 'MIT 6.042J 计算机科学数学 · 在线讲义',
-    heroDesc: '完整覆盖 MIT 6.042J / 18.062J（Fall 2010）25 讲证明、数论、图论、递推、计数与离散概率，内置实时 KaTeX 排版、Mermaid 图示、折叠习题解答与全文搜索。',
-    lecturesStat: '讲完整讲义',
-    mermaidStat: '张逻辑与图论图示',
-    exercisesStat: '道折叠练习解答',
-    langNote: '',
+    heroTitle: 'MIT 6.042J 计算机科学数学',
+    heroDesc: 'MIT 6.042J / 18.062J（Fall 2010）25 讲中文讲义、速查表与双语术语表。',
   },
   en: {
     subtitle: 'Discrete Mathematics',
@@ -648,12 +644,8 @@ const I18N = {
     next: 'Next Lecture',
     backOverview: 'Course Overview',
     editOnGithub: 'View on GitHub',
-    heroTitle: 'MIT 6.042J Mathematics for Computer Science — Interactive Reader',
-    heroDesc: 'Self-contained 25-lecture Chinese study notes for MIT 6.042J (Fall 2010) covering Proofs & Number Theory, Graph Theory, Recurrences & Counting, and Discrete Probability, rendered live with KaTeX, Mermaid diagrams, and full-text search.',
-    lecturesStat: 'Lectures',
-    mermaidStat: 'Mermaid Diagrams',
-    exercisesStat: 'Solved Exercises',
-    langNote: 'Note: Navigation and UI controls are in English; lecture prose is written in Chinese alongside bilingual terms and MIT OCW links.',
+    heroTitle: 'MIT 6.042J Mathematics for Computer Science',
+    heroDesc: '25 lectures, theorem cheatsheet, and bilingual glossary for MIT 6.042J / 18.062J (Fall 2010).',
   },
 };
 
@@ -857,16 +849,12 @@ function renderOverview() {
 
   document.getElementById('content').innerHTML = `
     <section class="hero">
-      <div class="hero-kicker">MIT OCW 6.042J / 18.062J · Fall 2010 · Open Study Notes</div>
       <h1>${t('heroTitle')}</h1>
       <p>${t('heroDesc')}</p>
-      ${t('langNote') ? `<p style="font-size:13px;color:var(--teal);margin-bottom:14px;">${t('langNote')}</p>` : ''}
       <div class="hero-stats">
-        <span class="stat-chip"><strong>${book.lectures.length}</strong> ${t('lecturesStat')}</span>
-        <span class="stat-chip"><strong>${book.stats.mermaidTotal}</strong> ${t('mermaidStat')}</span>
-        <span class="stat-chip"><strong>${book.stats.exerciseTotal}</strong> ${t('exercisesStat')}</span>
-        <a class="stat-chip" href="#/doc/cheatsheet"><strong>CHEATSHEET</strong> →</a>
-        <a class="stat-chip" href="#/doc/glossary"><strong>GLOSSARY</strong> →</a>
+        <a class="stat-chip" href="#/doc/lecture-01">01 · ${escapeHtml(book.lectures[0]?.shortTitle || '')} →</a>
+        <a class="stat-chip" href="#/doc/cheatsheet">CHEATSHEET</a>
+        <a class="stat-chip" href="#/doc/glossary">GLOSSARY</a>
       </div>
     </section>
     <div class="map-card">
