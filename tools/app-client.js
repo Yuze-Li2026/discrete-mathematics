@@ -184,14 +184,15 @@ function renderContents() {
 }
 
 async function renderMermaidBlocks() {
-  const nodes = [...document.querySelectorAll('.mermaid')];
+  const nodes = [...document.querySelectorAll('div.mermaid')];
   if (!nodes.length) return;
   const mmd = await ensureMermaid();
   if (!mmd) return;
   mmd.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'loose' });
   for (let i = 0; i < nodes.length; i++) {
     const el = nodes[i];
-    const src = el.textContent;
+    const src = el.dataset.mermaidSrc || el.textContent;
+    el.dataset.mermaidSrc = src;
     try {
       const { svg } = await mmd.render(`mmd_${Date.now()}_${i}`, src);
       el.innerHTML = svg;
