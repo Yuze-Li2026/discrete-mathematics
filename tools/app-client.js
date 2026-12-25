@@ -1,5 +1,5 @@
 const K_DONE = 'dm6042_done_v2';
-const K_THEME = 'dm6042_theme_v2';
+const K_THEME = 'dm6042_theme_v3';
 const K_LANG = 'dm6042_lang_v2';
 
 function safeGet(key, fallback) {
@@ -68,7 +68,7 @@ let renderSeq = 0;
 let doneSet;
 try { doneSet = new Set(JSON.parse(safeGet(K_DONE, '[]'))); } catch { doneSet = new Set(); }
 let lang = safeGet(K_LANG, 'en');
-let theme = safeGet(K_THEME, 'dark');
+let theme = safeGet(K_THEME, 'light');
 
 const t = (k) => (I18N[lang] || I18N.en)[k] || k;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
