@@ -22,7 +22,10 @@ aliases:
 
 基于 MIT OpenCourseWare《计算机科学数学》（6.042J / 18.062J，2010 年秋季）整理的中文自学讲义，完整覆盖原课全部 25 讲，并将官方教材中的状态机、生成函数与无限集合并入对应讲次。全书围绕**证明与数论**、**图论与算法**、**求和、递推与计数**以及**离散概率**四大模块展开。支持零安装[在线 KaTeX + Mermaid 阅读器](https://yuze-li2026.github.io/discrete-mathematics/)（含全文搜索、目录导航、进度追踪与一键展开练习解答）。
 
-![MIT 6.042J 4-Module Course Map](assets/mit-6042j-map.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mit-6042j-map-dark.svg" />
+  <img src="assets/mit-6042j-map.svg" alt="MIT 6.042J 4-Module Course Map" width="100%" />
+</picture>
 
 ## 阅读与自学方式
 

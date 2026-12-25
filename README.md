@@ -21,7 +21,10 @@ aliases:
 
 Read directly in your browser at **https://yuze-li2026.github.io/discrete-mathematics/**.
 
-![MIT 6.042J 4-Module Course Map](assets/mit-6042j-map.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mit-6042j-map-dark.svg" />
+  <img src="assets/mit-6042j-map.svg" alt="MIT 6.042J 4-Module Course Map" width="100%" />
+</picture>
 
 ## Contents (25 Lectures)
 

@@ -2,6 +2,13 @@ const K_DONE = 'dm6042_done_v2';
 const K_THEME = 'dm6042_theme_v2';
 const K_LANG = 'dm6042_lang_v2';
 
+function safeGet(key, fallback) {
+  try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+}
+function safeSet(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+
 const I18N = {
   en: {
     bookName: 'Discrete Mathematics',
@@ -24,6 +31,7 @@ const I18N = {
     contents: 'Contents',
     searchPh: 'Search lectures, theorems, terms…',
     noMatch: 'No matches',
+    loading: 'Loading lecture…',
   },
   zh: {
     bookName: '计算机科学数学',
@@ -46,15 +54,21 @@ const I18N = {
     contents: '目录',
     searchPh: '搜索讲次、定理、术语或正文…',
     noMatch: '无匹配结果',
+    loading: '正在加载讲义…',
   },
 };
 
 let book = null;
 let allDocs = [];
 const bySlug = new Map();
-const doneSet = new Set(JSON.parse(localStorage.getItem(K_DONE) || '[]'));
-let lang = localStorage.getItem(K_LANG) || 'en';
-let theme = localStorage.getItem(K_THEME) || 'dark';
+const htmlCache = new Map();
+let mermaidPromise = null;
+let renderSeq = 0;
+
+let doneSet;
+try { doneSet = new Set(JSON.parse(safeGet(K_DONE, '[]'))); } catch { doneSet = new Set(); }
+let lang = safeGet(K_LANG, 'en');
+let theme = safeGet(K_THEME, 'dark');
 
 const t = (k) => (I18N[lang] || I18N.en)[k] || k;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -63,14 +77,14 @@ const docTitle = (d) => (lang === 'en' ? (d.titleEn || d.title) : d.title);
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem(K_THEME, theme);
+  safeSet(K_THEME, theme);
   if (window.mermaid) {
     window.mermaid.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'loose' });
   }
 }
 
 function applyLang() {
-  localStorage.setItem(K_LANG, lang);
+  safeSet(K_LANG, lang);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.getElementById('lang-btn').textContent = lang === 'en' ? '中文' : 'EN';
   document.getElementById('search-input').placeholder = t('searchPh');
@@ -80,6 +94,27 @@ function applyLang() {
 function updateProgress() {
   const done = book.lectures.filter((d) => doneSet.has(d.slug)).length;
   document.getElementById('progress-text').textContent = `${done} / ${book.lectures.length}`;
+}
+
+function ensureMermaid() {
+  if (window.mermaid) return Promise.resolve(window.mermaid);
+  if (mermaidPromise) return mermaidPromise;
+  mermaidPromise = new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = './vendor/mermaid.min.js';
+    s.onload = () => resolve(window.mermaid || null);
+    s.onerror = () => resolve(null);
+    document.head.appendChild(s);
+  });
+  return mermaidPromise;
+}
+
+async function loadDocHtml(slug) {
+  if (htmlCache.has(slug)) return htmlCache.get(slug);
+  const res = await fetch(`./data/docs/${slug}.json?v=4`);
+  const payload = await res.json();
+  htmlCache.set(slug, payload.html || '');
+  return payload.html || '';
 }
 
 function renderSidebar(activeSlug) {
@@ -131,6 +166,7 @@ function renderContents() {
       </ul>
     </section>`;
   }
+  const mapSrc = theme === 'dark' ? './assets/mit-6042j-map-dark.svg' : './assets/mit-6042j-map.svg';
   document.getElementById('content').innerHTML = `
     <header class="cover-head">
       <h1>${t('coverTitle')}</h1>
@@ -141,21 +177,23 @@ function renderContents() {
         <a href="#/doc/glossary">${t('glossary')}</a>
       </div>
     </header>
-    <div class="plate-wrap"><img src="./assets/mit-6042j-map.svg" alt="MIT 6.042J Course Map" /></div>
+    <div class="plate-wrap"><img src="${mapSrc}" alt="MIT 6.042J Course Map" /></div>
     ${partsHtml}
   `;
   document.title = 'MIT 6.042J · Discrete Mathematics';
 }
 
 async function renderMermaidBlocks() {
-  if (!window.mermaid) return;
-  window.mermaid.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'loose' });
   const nodes = [...document.querySelectorAll('.mermaid')];
+  if (!nodes.length) return;
+  const mmd = await ensureMermaid();
+  if (!mmd) return;
+  mmd.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'loose' });
   for (let i = 0; i < nodes.length; i++) {
     const el = nodes[i];
     const src = el.textContent;
     try {
-      const { svg } = await window.mermaid.render(`mmd_${Date.now()}_${i}`, src);
+      const { svg } = await mmd.render(`mmd_${Date.now()}_${i}`, src);
       el.innerHTML = svg;
     } catch {}
   }
@@ -164,6 +202,7 @@ async function renderMermaidBlocks() {
 async function renderDoc(slug) {
   const doc = bySlug.get(slug);
   if (!doc) { renderContents(); return; }
+  const seq = ++renderSeq;
   renderSidebar(slug);
 
   const idx = book.lectures.findIndex((d) => d.slug === slug);
@@ -171,6 +210,12 @@ async function renderDoc(slug) {
   const next = idx >= 0 && idx < book.lectures.length - 1 ? book.lectures[idx + 1] : null;
   const isDone = doneSet.has(doc.slug);
   const ghUrl = `https://github.com/Yuze-Li2026/discrete-mathematics/blob/main/${encodeURIComponent(doc.filename)}`;
+
+  if (!htmlCache.has(slug)) {
+    document.getElementById('content').innerHTML = `<p class="mono" style="padding:28px 0;">${t('loading')}</p>`;
+  }
+  const html = await loadDocHtml(slug);
+  if (seq !== renderSeq) return;
 
   document.getElementById('content').innerHTML = `
     <div class="doc-bar">
@@ -181,7 +226,7 @@ async function renderDoc(slug) {
         <a href="${ghUrl}" target="_blank" rel="noopener">${t('source')} ↗</a>
       </div>
     </div>
-    <article class="prose">${doc.html}</article>
+    <article class="prose">${html}</article>
     <nav class="pager">
       ${prev ? `<a href="#/doc/${prev.slug}"><small>← ${t('prev')}</small>${String(prev.lecture).padStart(2, '0')} · ${esc(docShort(prev))}</a>` : `<a href="#/contents"><small>←</small>${t('contents')}</a>`}
       ${next ? `<a href="#/doc/${next.slug}" style="text-align:right;"><small>${t('next')} →</small>${String(next.lecture).padStart(2, '0')} · ${esc(docShort(next))}</a>` : `<a href="#/doc/cheatsheet" style="text-align:right;"><small>${t('appendices')} →</small>${t('cheatsheet')}</a>`}
@@ -200,7 +245,7 @@ async function renderDoc(slug) {
     doneBtn.addEventListener('click', () => {
       if (doneSet.has(doc.slug)) doneSet.delete(doc.slug);
       else doneSet.add(doc.slug);
-      localStorage.setItem(K_DONE, JSON.stringify([...doneSet]));
+      safeSet(K_DONE, JSON.stringify([...doneSet]));
       doneBtn.classList.toggle('done', doneSet.has(doc.slug));
       doneBtn.textContent = doneSet.has(doc.slug) ? t('markedDone') : t('markDone');
       updateProgress();
@@ -254,13 +299,22 @@ function setupSearch() {
       : `<div class="hit"><div class="hit-snip">${t('noMatch')}</div></div>`;
   };
 
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
   document.getElementById('search-open').addEventListener('click', openSearch);
   input.addEventListener('input', run);
   box.addEventListener('click', () => modal.close());
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && !modal.open && document.activeElement.tagName !== 'INPUT') {
+    if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === '/' && !modal.open) {
       e.preventDefault();
       openSearch();
+    } else if (!modal.open && (e.key === '[' || e.key === ']')) {
+      const m = (location.hash || '').match(/^#\/doc\/([a-z0-9-]+)$/);
+      if (!m) return;
+      const idx = book.lectures.findIndex((d) => d.slug === m[1]);
+      if (idx === -1) return;
+      const target = e.key === '[' ? book.lectures[idx - 1] : book.lectures[idx + 1];
+      if (target) location.hash = `#/doc/${target.slug}`;
     }
   });
 }
@@ -268,7 +322,7 @@ function setupSearch() {
 async function init() {
   applyTheme();
   applyLang();
-  const res = await fetch('./data/book.json?v=3');
+  const res = await fetch('./data/index.json?v=4');
   book = await res.json();
   allDocs = [...book.lectures, ...book.references];
   for (const d of allDocs) bySlug.set(d.slug, d);

@@ -144,6 +144,9 @@ function preRenderMarkdown(md, fileToSlug) {
     return full;
   });
 
+  // Strip trailing redundant Markdown nav footer (reader renders its own <nav class="pager">)
+  html = html.replace(/<hr>\s*<p>(?:[^<]|<(?!\/p>))*href="#\/contents"(?:[^<]|<(?!\/p>))*<\/p>\s*$/i, '');
+
   // Inject deterministic heading IDs and extract TOC
   const toc = [];
   let hid = 0;
@@ -315,8 +318,7 @@ const INDEX_HTML = `<!doctype html>
     <div id="search-results" class="search-results"></div>
   </dialog>
 
-  <script defer src="./vendor/mermaid.min.js"></script>
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>
 `;
@@ -601,11 +603,26 @@ function buildLlms(lectures) {
 
 const { lectures, references } = discoverDocs();
 if (existsSync(OUT_DIR)) rmSync(OUT_DIR, { recursive: true, force: true });
-mkdirSync(join(OUT_DIR, 'data'), { recursive: true });
+mkdirSync(join(OUT_DIR, 'data', 'docs'), { recursive: true });
 mkdirSync(join(OUT_DIR, 'assets'), { recursive: true });
 
 copyVendorAssets(OUT_DIR);
-writeFileSync(join(OUT_DIR, 'data', 'book.json'), JSON.stringify({ lectures, references }));
+
+const allDocs = [...lectures, ...references];
+const katexErrors = allDocs.reduce((n, d) => n + (d.html.match(/katex-error/g) || []).length, 0);
+if (katexErrors > 0) {
+  console.error(`[build_site] Found ${katexErrors} KaTeX render errors!`);
+  process.exit(1);
+}
+
+for (const d of allDocs) {
+  writeFileSync(join(OUT_DIR, 'data', 'docs', `${d.slug}.json`), JSON.stringify({ html: d.html }));
+}
+const stripHtml = ({ html: _html, ...meta }) => meta;
+writeFileSync(
+  join(OUT_DIR, 'data', 'index.json'),
+  JSON.stringify({ lectures: lectures.map(stripHtml), references: references.map(stripHtml) }),
+);
 writeFileSync(join(OUT_DIR, 'index.html'), INDEX_HTML);
 writeFileSync(join(OUT_DIR, 'styles.css'), STYLES_CSS);
 writeFileSync(join(OUT_DIR, 'app.js'), APP_JS);
@@ -613,8 +630,10 @@ writeFileSync(join(OUT_DIR, 'favicon.svg'), FAVICON_SVG);
 writeFileSync(join(OUT_DIR, 'llms.txt'), buildLlms(lectures));
 writeFileSync(join(OUT_DIR, '.nojekyll'), '');
 
-const svgSrc = join(ROOT, 'assets', 'mit-6042j-map.svg');
-if (existsSync(svgSrc)) copyFileSync(svgSrc, join(OUT_DIR, 'assets', 'mit-6042j-map.svg'));
+for (const svgFile of ['mit-6042j-map.svg', 'mit-6042j-map-dark.svg']) {
+  const svgSrc = join(ROOT, 'assets', svgFile);
+  if (existsSync(svgSrc)) copyFileSync(svgSrc, join(OUT_DIR, 'assets', svgFile));
+}
 
-const katexHits = lectures.reduce((n, d) => n + (d.html.match(/class="katex"/g) || []).length, 0);
-console.log(`[build_site] Zero-CDN book built -> ${OUT_DIR} | lectures=${lectures.length} | refs=${references.length} | pre-rendered KaTeX formulas=${katexHits}`);
+const katexHits = allDocs.reduce((n, d) => n + (d.html.match(/katex-html/g) || []).length, 0);
+console.log(`[build_site] Zero-CDN lazy-chunk book built -> ${OUT_DIR} | lectures=${lectures.length} | refs=${references.length} | KaTeX=${katexHits} (0 errors)`);

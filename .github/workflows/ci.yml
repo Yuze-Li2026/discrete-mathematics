@@ -26,4 +26,4 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund katex marked mermaid
           node tools/build_site.mjs --out _site
-          node -e "import('node:fs').then(fs => { const d=JSON.parse(fs.readFileSync('_site/data/book.json','utf8')); const html=fs.readFileSync('_site/index.html','utf8'); if (d.lectures.length < 25 || html.includes('jsdelivr') || !d.lectures[0].html.includes('katex')) process.exit(1); console.log('Zero-CDN pre-rendered book OK:', d.lectures.length, 'lectures'); })"
+          node -e "import('node:fs').then(fs => { const idx=JSON.parse(fs.readFileSync('_site/data/index.json','utf8')); const l1=JSON.parse(fs.readFileSync('_site/data/docs/lecture-01.json','utf8')); const html=fs.readFileSync('_site/index.html','utf8'); if (idx.lectures.length < 25 || html.includes('jsdelivr') || !l1.html.includes('katex') || l1.html.includes('katex-error')) process.exit(1); console.log('Zero-CDN lazy-chunk book OK:', idx.lectures.length, 'lectures'); })"
