@@ -454,7 +454,7 @@ a:hover { text-decoration-color: currentColor; }
 .cover-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
 
 .plate-wrap {
-  background: #faf9f5; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   padding: 12px; margin-bottom: 32px;
 }
 .plate-wrap img { width: 100%; height: auto; display: block; }
