@@ -15,8 +15,9 @@ const I18N = {
     searchBtn: 'Search',
     contentsLabel: 'Contents',
     tocTitle: 'On This Page',
-    coverTitle: 'MIT 6.042J · Mathematics for Computer Science',
-    coverDesc: '25 Chinese self-study lectures following MIT 6.042J (Fall 2010), with theorem cheatsheet and bilingual glossary.',
+    coverTitle: 'Discrete Mathematics — Self-study notes',
+    studyGuide: 'Study and assessment guide',
+    coverDesc: 'Unofficial, AI-assisted Chinese notes following MIT OCW 6.042J (Fall 2010). Use the original course as the primary source.',
     startRead: 'Start Lecture 01 →',
     cheatsheet: 'Cheatsheet',
     glossary: 'Glossary',
@@ -38,8 +39,9 @@ const I18N = {
     searchBtn: '搜索',
     contentsLabel: '目录',
     tocTitle: '本节纲要',
-    coverTitle: 'MIT 6.042J · 计算机科学数学',
-    coverDesc: 'MIT 6.042J / 18.062J（Fall 2010）25 讲中文学习讲义，配套公式速查与双语术语表。',
+    coverTitle: '离散数学 · 自学讲义',
+    studyGuide: '学习路径与验收',
+    coverDesc: '按 MIT OCW 6.042J（2010 年秋季）组织的非官方中文自学资料，有 AI 辅助。以原课程为主教材。',
     startRead: '从第 01 讲开始 →',
     cheatsheet: '公式速查表',
     glossary: '术语与符号',
@@ -166,21 +168,20 @@ function renderContents() {
       </ul>
     </section>`;
   }
-  const mapSrc = theme === 'dark' ? './assets/mit-6042j-map-dark.svg' : './assets/mit-6042j-map.svg';
   document.getElementById('content').innerHTML = `
     <header class="cover-head">
       <h1>${t('coverTitle')}</h1>
       <p>${t('coverDesc')}</p>
       <div class="cover-links">
+        <a href="#/doc/study_guide">${t('studyGuide')}</a>
         <a href="#/doc/lecture-01">${t('startRead')}</a>
         <a href="#/doc/cheatsheet">${t('cheatsheet')}</a>
         <a href="#/doc/glossary">${t('glossary')}</a>
       </div>
     </header>
-    <div class="plate-wrap"><img src="${mapSrc}" alt="MIT 6.042J Course Map" /></div>
     ${partsHtml}
   `;
-  document.title = 'MIT 6.042J · Discrete Mathematics';
+  document.title = 'Discrete Mathematics · Self-study notes';
 }
 
 async function renderMermaidBlocks() {

@@ -74,9 +74,31 @@ def verify_part2():
                 r_likes_p = r_prefs[r].index(p) < r_prefs[r].index(inv[r])
                 assert not (p_likes_r and r_likes_p)
 
-    # L08: MST worked example weight = 9, Ex 1 weight = 8
-    assert 1 + 2 + 2 + 4 == 9
-    assert 1 + 2 + 3 + 2 == 8
+    # L08: enumerate every candidate spanning tree of the two lecture graphs.
+    # A connected n-vertex graph with n-1 edges is a tree.
+    def minimum_trees(vertices, edges):
+        candidates = []
+        for chosen in itertools.combinations(edges, len(vertices) - 1):
+            reached = {vertices[0]}
+            changed = True
+            while changed:
+                before = len(reached)
+                for u, v, _ in chosen:
+                    if u in reached or v in reached:
+                        reached.update((u, v))
+                changed = len(reached) != before
+            if len(reached) == len(vertices):
+                candidates.append((sum(w for _, _, w in chosen), frozenset((u, v) for u, v, _ in chosen)))
+        best = min(weight for weight, _ in candidates)
+        return best, {tree for weight, tree in candidates if weight == best}
+
+    worked = [('A', 'B', 1), ('B', 'C', 2), ('D', 'E', 2), ('A', 'C', 3),
+              ('C', 'D', 4), ('B', 'D', 5), ('C', 'E', 6)]
+    exercise = [('A', 'B', 1), ('A', 'C', 4), ('B', 'C', 2), ('B', 'D', 5),
+                ('C', 'D', 3), ('C', 'E', 6), ('D', 'E', 2), ('A', 'E', 9)]
+    expected = {frozenset((('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E')))}
+    assert minimum_trees('ABCDE', worked) == (9, expected)
+    assert minimum_trees('ABCDE', exercise) == (8, expected)
 
     # L09: Butterfly 4-port half-swap congestion = 2; Beneš 4-port 2-coloring
     pi = {0: 0, 1: 2, 2: 1, 3: 3}
