@@ -173,7 +173,7 @@ function renderContents() {
       <h1>${t('coverTitle')}</h1>
       <p>${t('coverDesc')}</p>
       <div class="cover-links">
-        <a href="#/doc/study_guide">${t('studyGuide')}</a>
+        <a href="#/doc/study-guide">${t('studyGuide')}</a>
         <a href="#/doc/lecture-01">${t('startRead')}</a>
         <a href="#/doc/cheatsheet">${t('cheatsheet')}</a>
         <a href="#/doc/glossary">${t('glossary')}</a>
