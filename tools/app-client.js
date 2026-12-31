@@ -19,7 +19,7 @@ const I18N = {
     searchBtn: 'Search',
     contentsLabel: 'Contents',
     tocTitle: 'On This Page',
-    coverTitle: 'Discrete Mathematics',
+    coverTitle: 'MIT 6.042J · Mathematics for Computer Science',
     studyGuide: 'Study and assessment guide',
     coverDesc: 'Unofficial, AI-assisted Chinese notes following MIT OCW 6.042J (Fall 2010). Use the original course as the primary source.',
     startRead: 'Start Lecture 01 →',
@@ -37,7 +37,7 @@ const I18N = {
     loading: 'Loading lecture…',
   },
   zh: {
-    bookName: '离散数学',
+    bookName: '计算机科学数学',
     sourceEyebrow: 'MIT OCW · 计算机科学数学',
     moduleTitle: '课程模块',
     guideRail: '原始资料',
@@ -45,7 +45,7 @@ const I18N = {
     searchBtn: '搜索',
     contentsLabel: '目录',
     tocTitle: '本节纲要',
-    coverTitle: '离散数学自学讲义',
+    coverTitle: 'MIT 6.042J · 计算机科学数学',
     studyGuide: '学习路径与验收',
     coverDesc: '按 MIT OCW 6.042J（2010 年秋季）组织的非官方中文自学资料，有 AI 辅助。以原课程为主教材。',
     startRead: '从第 01 讲开始 →',
@@ -130,7 +130,7 @@ function renderSidebar(activeSlug) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(d);
   }
-  let html = `<div class="nav-group"><a class="nav-link ${activeSlug === 'contents' ? 'active' : ''}" href="#/contents"><span class="nav-idx">00</span><span>${t('contents')}</span></a><a class="nav-link ${activeSlug === 'study-guide' ? 'active' : ''}" href="#/doc/study-guide"><span class="nav-idx">§</span><span>${t('studyGuide')}</span></a></div>`;
+  let html = `<div class="nav-group"><a class="nav-link ${activeSlug === 'contents' ? 'active' : ''}" href="#/contents"><span class="nav-idx">00</span><span>${t('contents')}</span></a></div>`;
   for (const [partName, items] of groups) {
     html += `<div class="nav-group"><div class="nav-group-label">${esc(partName)}</div>`;
     for (const d of items) {
@@ -143,7 +143,7 @@ function renderSidebar(activeSlug) {
     html += '</div>';
   }
   html += `<div class="nav-group"><div class="nav-group-label">${t('appendices')}</div>`;
-  for (const r of book.references.filter(r => r.slug !== 'study-guide')) {
+  for (const r of book.references) {
     html += `<a class="nav-link ${activeSlug === r.slug ? 'active' : ''}" href="#/doc/${r.slug}">
       <span class="nav-idx">§</span>
       <span>${esc(docShort(r))}</span>
@@ -155,44 +155,40 @@ function renderSidebar(activeSlug) {
 
 function renderContents() {
   renderSidebar('contents');
-  const railTitle = document.querySelector('.toc-head');
-  railTitle.textContent = t('moduleTitle');
+  document.querySelector('.toc-head').textContent = t('tocTitle');
+  document.getElementById('toc-nav').innerHTML = '';
   const groups = new Map();
   for (const d of book.lectures) {
     if (!groups.has(d.part)) groups.set(d.part, { partEn: d.partEn, items: [] });
     groups.get(d.part).items.push(d);
   }
-  let partsHtml = '', railHtml = '', sectionIndex = 0;
+  let partsHtml = '';
   for (const [partZh, g] of groups) {
     const head = lang === 'en' ? g.partEn : partZh;
     const sub = lang === 'en' ? partZh : g.partEn;
-    const sectionId = `part-${++sectionIndex}`;
-    railHtml += `<button class="toc-a toc-button" data-part="${sectionId}" type="button">${esc(head)}</button>`;
-    partsHtml += `<section class="part-block" id="${sectionId}">
+    partsHtml += `<section class="part-block">
       <h2>${esc(head)}<span class="part-en">${esc(sub)}</span></h2>
       <ul class="toc-list">
         ${g.items.map((d) => `<li><a href="#/doc/${d.slug}"><span class="num">${String(d.lecture).padStart(2, '0')}</span><span>${esc(docShort(d))}</span>${doneSet.has(d.slug) ? '<span class="nav-check">✓</span>' : ''}</a></li>`).join('')}
       </ul>
     </section>`;
   }
+  const mapSrc = theme === 'dark' ? './assets/mit-6042j-map-dark.svg' : './assets/mit-6042j-map.svg';
   document.getElementById('content').innerHTML = `
     <header class="cover-head">
-      <div class="cover-eyebrow">${t('sourceEyebrow')}</div>
       <h1>${t('coverTitle')}</h1>
       <p>${t('coverDesc')}</p>
       <div class="cover-links">
-        <a href="#/doc/study-guide">${t('studyGuide')}</a>
         <a href="#/doc/lecture-01">${t('startRead')}</a>
+        <a href="#/doc/study-guide">${t('studyGuide')}</a>
         <a href="#/doc/cheatsheet">${t('cheatsheet')}</a>
         <a href="#/doc/glossary">${t('glossary')}</a>
       </div>
     </header>
-    <p class="cover-section-title">${t('moduleTitle')}</p>
-    <div class="course-grid">${partsHtml}</div>
+    <div class="plate-wrap"><img src="${mapSrc}" alt="MIT 6.042J Course Map" /></div>
+    ${partsHtml}
   `;
-  document.getElementById('toc-nav').innerHTML = railHtml + `<p class="rail-note">${t('guideRail')}</p><a class="rail-link" href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank" rel="noopener">${t('officialCourse')} ↗</a><a class="rail-link" href="#/doc/study-guide">${t('studyGuide')}</a>`;
-  document.querySelectorAll('[data-part]').forEach(a => a.addEventListener('click', () => document.getElementById(a.dataset.part)?.scrollIntoView()));
-  document.title = 'Discrete Mathematics · Self-study notes';
+  document.title = 'MIT 6.042J · Discrete Mathematics';
 }
 
 async function renderMermaidBlocks() {
