@@ -609,6 +609,14 @@ mkdirSync(join(OUT_DIR, 'assets'), { recursive: true });
 copyVendorAssets(OUT_DIR);
 
 const allDocs = [...lectures, ...references];
+if (!references.some(d => d.slug === 'study-guide')) {
+  throw new Error('Required study guide missing from reader');
+}
+for (const doc of allDocs) {
+  if (!/^[a-z0-9-]+$/.test(doc.slug)) {
+    throw new Error(`Invalid SPA route slug: ${doc.slug}`);
+  }
+}
 const katexErrors = allDocs.reduce((n, d) => n + (d.html.match(/katex-error/g) || []).length, 0);
 if (katexErrors > 0) {
   console.error(`[build_site] Found ${katexErrors} KaTeX render errors!`);
