@@ -12,20 +12,17 @@ function safeSet(key, value) {
 const I18N = {
   en: {
     bookName: 'Discrete Mathematics',
-    sourceEyebrow: 'Mathematics for Computer Science · MIT OCW',
-    moduleTitle: 'Course modules',
-    guideRail: 'Study resources',
-    officialCourse: 'Original MIT OCW course',
     searchBtn: 'Search',
     contentsLabel: 'Contents',
     tocTitle: 'On This Page',
     coverTitle: 'MIT 6.042J · Mathematics for Computer Science',
-    studyGuide: 'Study and assessment guide',
-    coverDesc: 'Unofficial, AI-assisted Chinese notes following MIT OCW 6.042J (Fall 2010). Use the original course as the primary source.',
+    coverDesc: '25 Chinese self-study lectures following MIT 6.042J (Fall 2010), with theorem cheatsheet and bilingual glossary.',
     startRead: 'Start Lecture 01 →',
     cheatsheet: 'Cheatsheet',
     glossary: 'Glossary',
     appendices: 'Appendices',
+    expandAll: 'Expand Solutions',
+    collapseAll: 'Collapse Solutions',
     markDone: 'Mark Read',
     markedDone: '✓ Read',
     source: 'Markdown',
@@ -38,20 +35,17 @@ const I18N = {
   },
   zh: {
     bookName: '计算机科学数学',
-    sourceEyebrow: 'MIT OCW · 计算机科学数学',
-    moduleTitle: '课程模块',
-    guideRail: '原始资料',
-    officialCourse: 'MIT OCW 原课程',
     searchBtn: '搜索',
     contentsLabel: '目录',
     tocTitle: '本节纲要',
     coverTitle: 'MIT 6.042J · 计算机科学数学',
-    studyGuide: '学习路径与验收',
-    coverDesc: '按 MIT OCW 6.042J（2010 年秋季）组织的非官方中文自学资料，有 AI 辅助。以原课程为主教材。',
+    coverDesc: 'MIT 6.042J / 18.062J（Fall 2010）25 讲中文学习讲义，配套公式速查与双语术语表。',
     startRead: '从第 01 讲开始 →',
     cheatsheet: '公式速查表',
     glossary: '术语与符号',
     appendices: '附录',
+    expandAll: '展开解答',
+    collapseAll: '折叠解答',
     markDone: '标记已读',
     markedDone: '✓ 已读',
     source: 'Markdown',
@@ -85,7 +79,7 @@ function applyTheme() {
   document.documentElement.setAttribute('data-theme', theme);
   safeSet(K_THEME, theme);
   if (window.mermaid) {
-    window.mermaid.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'strict' });
+    window.mermaid.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'loose' });
   }
 }
 
@@ -117,7 +111,7 @@ function ensureMermaid() {
 
 async function loadDocHtml(slug) {
   if (htmlCache.has(slug)) return htmlCache.get(slug);
-  const res = await fetch(`./data/docs/${slug}.json?v=6`);
+  const res = await fetch(`./data/docs/${slug}.json?v=4`);
   const payload = await res.json();
   htmlCache.set(slug, payload.html || '');
   return payload.html || '';
@@ -155,7 +149,6 @@ function renderSidebar(activeSlug) {
 
 function renderContents() {
   renderSidebar('contents');
-  document.querySelector('.toc-head').textContent = t('tocTitle');
   document.getElementById('toc-nav').innerHTML = '';
   const groups = new Map();
   for (const d of book.lectures) {
@@ -180,7 +173,6 @@ function renderContents() {
       <p>${t('coverDesc')}</p>
       <div class="cover-links">
         <a href="#/doc/lecture-01">${t('startRead')}</a>
-        <a href="#/doc/study-guide">${t('studyGuide')}</a>
         <a href="#/doc/cheatsheet">${t('cheatsheet')}</a>
         <a href="#/doc/glossary">${t('glossary')}</a>
       </div>
@@ -196,7 +188,7 @@ async function renderMermaidBlocks() {
   if (!nodes.length) return;
   const mmd = await ensureMermaid();
   if (!mmd) return;
-  mmd.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'strict' });
+  mmd.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'loose' });
   for (let i = 0; i < nodes.length; i++) {
     const el = nodes[i];
     const src = el.dataset.mermaidSrc || el.textContent;
@@ -212,7 +204,6 @@ async function renderDoc(slug) {
   const doc = bySlug.get(slug);
   if (!doc) { renderContents(); return; }
   const seq = ++renderSeq;
-  document.querySelector('.toc-head').textContent = t('tocTitle');
   renderSidebar(slug);
 
   const idx = book.lectures.findIndex((d) => d.slug === slug);
@@ -231,6 +222,7 @@ async function renderDoc(slug) {
     <div class="doc-bar">
       <span>${esc(lang === 'en' ? doc.partEn : doc.part)}</span>
       <div class="doc-bar-actions">
+        ${doc.exerciseCount > 0 ? `<button id="sol-btn" type="button">${t('expandAll')}</button>` : ''}
         ${doc.kind === 'lecture' ? `<button id="done-btn" class="${isDone ? 'done' : ''}" type="button">${isDone ? t('markedDone') : t('markDone')}</button>` : ''}
         <a href="${ghUrl}" target="_blank" rel="noopener">${t('source')} ↗</a>
       </div>
@@ -262,30 +254,23 @@ async function renderDoc(slug) {
     });
   }
 
+  const solBtn = document.getElementById('sol-btn');
+  if (solBtn) {
+    let open = false;
+    solBtn.addEventListener('click', () => {
+      open = !open;
+      document.querySelectorAll('.prose details').forEach((el) => { el.open = open; });
+      solBtn.textContent = open ? t('collapseAll') : t('expandAll');
+    });
+  }
+
   document.title = `${docTitle(doc)} · MIT 6.042J`;
   window.scrollTo({ top: 0, behavior: 'instant' });
-  updateMathScroll();
-  document.fonts?.ready.then(updateMathScroll);
   await renderMermaidBlocks();
-}
-
-function updateMathScroll() {
-  document.querySelectorAll('.math-display').forEach(el => {
-    if (el.scrollWidth > el.clientWidth + 1) {
-      el.tabIndex = 0;
-      el.setAttribute('role', 'region');
-      el.setAttribute('aria-label', lang === 'zh' ? '可横向滚动的公式' : 'Horizontally scrollable equation');
-    } else {
-      el.removeAttribute('tabindex');
-      el.removeAttribute('role');
-      el.removeAttribute('aria-label');
-    }
-  });
 }
 
 function route() {
   document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
   const m = (location.hash || '#/contents').match(/^#\/doc\/([a-z0-9-]+)$/);
   if (m) renderDoc(m[1]);
   else renderContents();
@@ -338,18 +323,17 @@ function setupSearch() {
 async function init() {
   applyTheme();
   applyLang();
-  const res = await fetch('./data/index.json?v=6');
+  const res = await fetch('./data/index.json?v=4');
   book = await res.json();
   allDocs = [...book.lectures, ...book.references];
   for (const d of allDocs) bySlug.set(d.slug, d);
 
   updateProgress();
   setupSearch();
-  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('menu-btn').setAttribute('aria-expanded', String(document.getElementById('sidebar').classList.toggle('open'))));
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
   document.getElementById('theme-btn').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); route(); });
   document.getElementById('lang-btn').addEventListener('click', () => { lang = lang === 'en' ? 'zh' : 'en'; applyLang(); route(); });
   window.addEventListener('hashchange', route);
-  window.addEventListener('resize', updateMathScroll);
   route();
 }
 

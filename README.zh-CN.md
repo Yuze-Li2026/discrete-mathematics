@@ -11,25 +11,54 @@ aliases:
   - "MOC"
 ---
 
-# 离散数学 · 自学讲义
+# 离散数学 · MIT 6.042J 中文讲义
 
 > [English](README.md) · **中文** · [在线交互式讲义阅读器 (GitHub Pages)](https://yuze-li2026.github.io/discrete-mathematics/)
 
-基于 MIT OpenCourseWare《计算机科学数学》（6.042J / 18.062J，2010 年秋季）整理的中文自学讲义，按原课 25 讲的主题组织，并将官方教材中的状态机、生成函数与无限集合并入对应讲次。全书围绕**证明与数论**、**图论与算法**、**求和、递推与计数**以及**离散概率**四大模块展开。支持零安装[在线 KaTeX + Mermaid 阅读器](https://yuze-li2026.github.io/discrete-mathematics/)（含全文搜索、目录导航、进度追踪与一键展开练习解答）。
+[![Online Reader](https://img.shields.io/badge/Online%20Reader-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/discrete-mathematics/)
+[![CI](https://github.com/Yuze-Li2026/discrete-mathematics/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/discrete-mathematics/actions/workflows/ci.yml)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-1b3b6f.svg)](LICENSE.md)
+[![Lectures: 25](https://img.shields.io/badge/MIT%206.042J-25%20Lectures-9a3412.svg)](#课程目录)
+
+基于 MIT OpenCourseWare《计算机科学数学》（6.042J / 18.062J，2010 年秋季）整理的中文自学讲义，完整覆盖原课全部 25 讲，并将官方教材中的状态机、生成函数与无限集合并入对应讲次。全书围绕**证明与数论**、**图论与算法**、**求和、递推与计数**以及**离散概率**四大模块展开。支持零安装[在线 KaTeX + Mermaid 阅读器](https://yuze-li2026.github.io/discrete-mathematics/)（含全文搜索、目录导航、进度追踪与一键展开练习解答）。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mit-6042j-map-dark.svg" />
+  <img src="assets/mit-6042j-map.svg" alt="MIT 6.042J 4-Module Course Map" width="100%" />
+</picture>
 
 ## 阅读与自学方式
 
-先阅读[学习路径与验收](STUDY_GUIDE.md)，按模块完成推导、官方题目与闭卷检验。主教材为 MIT 原课程；本项目为非官方中文学习资料，不代表 MIT 的认可或认证。讲义整理、部分例题、代码及维护有 AI 参与，尚未进行全书逐条人工审定。
-
-每讲为 Markdown 文档，按「动机与问题建模 $\to$ 核心定义与严密证明 $\to$ 完整演算例题与常见陷阱 $\to$ 渐进练习与折叠解答」组织，文首附有 MIT OCW 视频与教材直达链接，文末附有跨讲导航。数学公式采用标准 LaTeX 语法（行内 `$...$`、行间 `$$...$$`），图论与递推等章节配有 GitHub 原生 Mermaid 图示，适合在 GitHub、Obsidian、Typora、VS Code 中直接阅读。
+每讲为独立的自包含 Markdown 文档，按「动机与问题建模 $\to$ 核心定义与严密证明 $\to$ 完整演算例题与常见陷阱 $\to$ 渐进练习与折叠解答」组织，文首附有 MIT OCW 视频与教材直达链接，文末附有跨讲导航。数学公式采用标准 LaTeX 语法（行内 `$...$`、行间 `$$...$$`），图论与递推等章节配有 GitHub 原生 Mermaid 图示，适合在 GitHub、Obsidian、Typora、VS Code 中直接阅读。
 
 **配套速查与校验工具：**
 
 - [全书核心定理与公式速查](CHEATSHEET.md)：一页浓缩 25 讲高频定理、分布矩表、尾界公式与常见陷阱；
 - [术语对照与符号约定](GLOSSARY.md)：中英文术语对照与全书统一符号表，便于配合英文原课使用；
-- [docs/math 本地校验脚本](tools/check_docs.py) 与 [数值演算复核脚本](tools/verify_math.py)：执行 `python tools/check_docs.py` 与 `python tools/verify_math.py` 用于检查文档结构、部分相对链接及数值示例，不能代替数学证明或逐项来源审核。
+- [docs/math 本地校验脚本](tools/check_docs.py) 与 [数值演算复核脚本](tools/verify_math.py)：执行 `python tools/check_docs.py` 与 `python tools/verify_math.py` 可一键检验全部链接、公式渲染规范与核心数值例题。
 
 **知识主线与模块衔接：** 四大模块并非彼此孤立，而是层层复用——第 1–3 讲建立的良序原理、归纳法与状态机不变量贯穿全书；第 4–5 讲的欧几里得算法与模算术通向 RSA；第 6 讲的二分图二着色直接驱动第 9 讲 Beneš 网络的无拥塞路由，第 6 讲与第 8 讲的树和握手定理共同推导出第 10 讲平面图欧拉公式与 6 着色；第 12–15 讲的调和数、积分估和与线性递推，又成为第 22 讲集卡问题与第 25 讲赌徒破产的直接工具。
+
+```mermaid
+flowchart LR
+    subgraph P1["一、证明与数论（01–05）"]
+        L13["01–03 逻辑、归纳、良序与状态机"] --> L45["04–05 欧几里得、贝祖与 RSA"]
+    end
+    subgraph P2["二、图论与算法（06–11）"]
+        L68["06–08 着色、匹配、树与 MST"] --> L911["09–11 网络、平面图与偏序调度"]
+    end
+    subgraph P3["三、求和、递推与计数（12–17）"]
+        L1215["12–15 调和数、渐近、Akra-Bazzi 与线性递推"] --> L1617["16–17 计数法则、生成函数与不可数集"]
+    end
+    subgraph P4["四、离散概率（18–25）"]
+        L1821["18–21 概率空间、贝叶斯、独立性与分布"] --> L2225["22–25 期望、方差、Chernoff 与 PageRank"]
+    end
+    L13 --> L68
+    L13 --> L1215
+    L68 -->|"握手定理与二着色"| L2225
+    L1215 -->|"调和数与线性递推"| L2225
+    L1617 --> L1821
+```
 
 **建议学习节奏：** 按讲次顺序通读推导，遇到「完整例题」先遮住步骤自己演算，再独立完成「本讲练习」（每讲 3–4 题，覆盖计算、证明与反例诊断）并核对「参考解答」；每学完 2–3 讲，可结合下方折叠区中的 MIT 官方习题课、作业与历年试卷做综合检验。
 

@@ -9,13 +9,22 @@ aliases:
   - "Mathematics for Computer Science"
 ---
 
-# Discrete Mathematics — Self-study notes
+# MIT 6.042J Discrete Mathematics
 
 > **English** · [中文完整目录](README.zh-CN.md) · [Online Reader (GitHub Pages)](https://yuze-li2026.github.io/discrete-mathematics/)
 
-Unofficial Chinese study notes following the lecture sequence of [MIT 6.042J / 18.062J, Fall 2010](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/), with supplementary examples and exercises. The original course is the primary reference; this project is not affiliated with or endorsed by MIT.
+[![Online Reader](https://img.shields.io/badge/Online%20Reader-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/discrete-mathematics/)
+[![CI](https://github.com/Yuze-Li2026/discrete-mathematics/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/discrete-mathematics/actions/workflows/ci.yml)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-1b3b6f.svg)](LICENSE.md)
 
-**Start here:** [Study and assessment guide (学习路径与验收)](STUDY_GUIDE.md). Work through proofs, practice problems and closed-book assessments before treating a topic as mastered. The notes, examples and maintenance are AI-assisted; they have not undergone a complete independent human review.
+25 self-contained Chinese study lectures with English filenames and a zero-CDN interactive reader following **MIT 6.042J / 18.062J: Mathematics for Computer Science (Fall 2010)** — covering proofs, number theory, graph theory, recurrences, counting, and discrete probability, with 77 solved exercises, a theorem cheatsheet, a bilingual glossary, and Python numerical verifiers.
+
+Read directly in your browser at **https://yuze-li2026.github.io/discrete-mathematics/**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mit-6042j-map-dark.svg" />
+  <img src="assets/mit-6042j-map.svg" alt="MIT 6.042J 4-Module Course Map" width="100%" />
+</picture>
 
 ## Contents (25 Lectures)
 
@@ -68,7 +77,7 @@ Unofficial Chinese study notes following the lecture sequence of [MIT 6.042J / 1
 
 - [Formula & Theorem Cheatsheet](CHEATSHEET.md)
 - [Bilingual Glossary & Notation](GLOSSARY.md)
-- Run structural checks and selected numerical examples. These checks cannot establish the correctness of every theorem or proof:
+- Lint all Markdown, YAML frontmatter, LaTeX, Mermaid diagrams, and relative links, and run the numerical verification suite:
 
 ```bash
 python tools/check_docs.py

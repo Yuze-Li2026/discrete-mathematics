@@ -176,8 +176,8 @@ function discoverDocs() {
       fileToSlug.set(name, slug);
       const rawTitle = String(meta.title || m[2]).replace(/^第\s*\d+\s*讲[：:\s　]*/, '').trim();
       rawLectures.push({ slug, filename: name, lecture: num, shortTitle: rawTitle || m[2], meta, body });
-    } else if (['CHEATSHEET.md', 'GLOSSARY.md', 'STUDY_GUIDE.md'].includes(name)) {
-      const slug = name.slice(0, -3).toLowerCase().replace(/_/g, '-');
+    } else if (name === 'CHEATSHEET.md' || name === 'GLOSSARY.md') {
+      const slug = name.slice(0, -3).toLowerCase();
       fileToSlug.set(name, slug);
       rawRefs.push({ slug, filename: name, meta, body });
     }
@@ -211,7 +211,7 @@ function discoverDocs() {
 
   const references = rawRefs.map((d) => {
     const { html, toc } = preRenderMarkdown(d.body, fileToSlug);
-    const shortEn = d.slug === 'study-guide' ? 'Study & Assessment Guide' : (d.slug === 'cheatsheet' ? 'Theorem Cheatsheet' : 'Bilingual Glossary');
+    const shortEn = d.slug === 'cheatsheet' ? 'Theorem Cheatsheet' : 'Bilingual Glossary';
     const plainText = d.body.replace(/```[\s\S]*?```/g, ' ').replace(/[#*`>$_|\\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
     return {
       slug: d.slug,
@@ -220,7 +220,7 @@ function discoverDocs() {
       lecture: null,
       title: String(d.meta.title || d.slug),
       titleEn: shortEn,
-      shortTitle: d.slug === 'study-guide' ? '学习路径与验收' : (d.slug === 'cheatsheet' ? '公式与定理速查' : '中英文术语与符号'),
+      shortTitle: d.slug === 'cheatsheet' ? '公式与定理速查' : '中英文术语与符号',
       shortTitleEn: shortEn,
       part: '附录',
       partEn: 'Appendices',
@@ -242,8 +242,6 @@ function copyVendorAssets(outDir) {
   const fontsDst = join(katexDst, 'fonts');
   mkdirSync(fontsDst, { recursive: true });
   copyFileSync(join(katexDist, 'katex.min.css'), join(katexDst, 'katex.min.css'));
-  copyFileSync(join(katexDist, '..', 'LICENSE'), join(katexDst, 'LICENSE.txt'));
-  copyFileSync(join(ROOT, 'tools', 'KaTeX-FONT-LICENSE.txt'), join(fontsDst, 'OFL.txt'));
   for (const f of readdirSync(join(katexDist, 'fonts'))) {
     if (f.endsWith('.woff2')) copyFileSync(join(katexDist, 'fonts', f), join(fontsDst, f));
   }
@@ -251,7 +249,6 @@ function copyVendorAssets(outDir) {
   try {
     const mermaidMin = require.resolve('mermaid/dist/mermaid.min.js');
     copyFileSync(mermaidMin, join(outDir, 'vendor', 'mermaid.min.js'));
-    copyFileSync(join(dirname(mermaidMin), '..', 'LICENSE'), join(outDir, 'vendor', 'mermaid-LICENSE.txt'));
   } catch {
     console.warn('[warn] mermaid/dist/mermaid.min.js not found; Mermaid blocks will show source text.');
   }
@@ -270,15 +267,15 @@ const INDEX_HTML = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>MIT 6.042J · Discrete Mathematics</title>
-  <meta name="description" content="Unofficial Chinese self-study notes and assessment guide following MIT OCW 6.042J (Fall 2010). AI-assisted learning material." />
+  <meta name="description" content="Complete 25-lecture Chinese study notes for MIT 6.042J Mathematics for Computer Science (Fall 2010), pre-rendered with KaTeX math, Mermaid diagrams, cheatsheet, and glossary." />
   <link rel="canonical" href="https://yuze-li2026.github.io/discrete-mathematics/" />
   <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button id="menu-btn" class="text-btn menu-btn" type="button" aria-label="Contents" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <button id="menu-btn" class="text-btn menu-btn" type="button" aria-label="Contents">☰</button>
       <a class="book-title" href="#/contents">
         <span class="book-num">MIT 6.042J</span>
         <span class="book-sep">·</span>
@@ -303,7 +300,6 @@ const INDEX_HTML = `<!doctype html>
         <span id="progress-text" class="mono">0 / 25</span>
       </div>
       <nav id="nav-tree"></nav>
-      <a class="mobile-repository" href="https://github.com/Yuze-Li2026/discrete-mathematics" target="_blank" rel="noopener">GitHub ↗</a>
     </aside>
 
     <main id="content" class="content" tabindex="-1"></main>
@@ -322,7 +318,7 @@ const INDEX_HTML = `<!doctype html>
     <div id="search-results" class="search-results"></div>
   </dialog>
 
-  <script type="module" src="./app.js?v=7"></script>
+  <script type="module" src="./app.js?v=5"></script>
 </body>
 </html>
 `;
@@ -587,23 +583,6 @@ a:hover { text-decoration-color: currentColor; }
   .sidebar.open { transform: translateX(0); }
   .content { padding: 24px 20px 64px; }
 }
-
-/* Keep the original reader style; fix narrow-header and math accessibility only. */
-.math-display { min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; }
-.math-display > .katex-display { width:max-content; min-width:100%; margin:0; }
-.math-display[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.mobile-repository { display:none; }
-@media (max-width:800px) {
-  .topbar { padding:0 11px; gap:6px; }
-  .topbar-left,.topbar-right { gap:7px; min-width:0; }
-  .book-title { white-space:nowrap; font-size:14px; }
-  .book-num,.book-sep,.topbar-right>.dot { display:none; }
-  .topbar-right .text-link { display:none; }
-  .mobile-repository { display:block; padding:8px; }
-  .menu-btn { flex:none; }
-  .content { padding-inline:20px; overflow-wrap:anywhere; }
-}
-@media (max-width:350px) { .book-title {font-size:12px;} .topbar-right {gap:4px;} .text-btn {font-size:12px;} }
 `;
 
 const APP_JS = readFileSync(join(ROOT, 'tools', 'app-client.js'), 'utf8');
@@ -630,14 +609,6 @@ mkdirSync(join(OUT_DIR, 'assets'), { recursive: true });
 copyVendorAssets(OUT_DIR);
 
 const allDocs = [...lectures, ...references];
-if (!references.some(d => d.slug === 'study-guide')) {
-  throw new Error('Required study guide missing from reader');
-}
-for (const doc of allDocs) {
-  if (!/^[a-z0-9-]+$/.test(doc.slug)) {
-    throw new Error(`Invalid SPA route slug: ${doc.slug}`);
-  }
-}
 const katexErrors = allDocs.reduce((n, d) => n + (d.html.match(/katex-error/g) || []).length, 0);
 if (katexErrors > 0) {
   console.error(`[build_site] Found ${katexErrors} KaTeX render errors!`);
