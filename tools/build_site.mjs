@@ -176,7 +176,7 @@ function discoverDocs() {
       fileToSlug.set(name, slug);
       const rawTitle = String(meta.title || m[2]).replace(/^第\s*\d+\s*讲[：:\s　]*/, '').trim();
       rawLectures.push({ slug, filename: name, lecture: num, shortTitle: rawTitle || m[2], meta, body });
-    } else if (name === 'CHEATSHEET.md' || name === 'GLOSSARY.md') {
+    } else if (['CHEATSHEET.md', 'GLOSSARY.md', 'STUDY_GUIDE.md'].includes(name)) {
       const slug = name.slice(0, -3).toLowerCase();
       fileToSlug.set(name, slug);
       rawRefs.push({ slug, filename: name, meta, body });
@@ -211,7 +211,7 @@ function discoverDocs() {
 
   const references = rawRefs.map((d) => {
     const { html, toc } = preRenderMarkdown(d.body, fileToSlug);
-    const shortEn = d.slug === 'cheatsheet' ? 'Theorem Cheatsheet' : 'Bilingual Glossary';
+    const shortEn = d.slug === 'study_guide' ? 'Study & Assessment Guide' : (d.slug === 'cheatsheet' ? 'Theorem Cheatsheet' : 'Bilingual Glossary');
     const plainText = d.body.replace(/```[\s\S]*?```/g, ' ').replace(/[#*`>$_|\\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
     return {
       slug: d.slug,
@@ -220,7 +220,7 @@ function discoverDocs() {
       lecture: null,
       title: String(d.meta.title || d.slug),
       titleEn: shortEn,
-      shortTitle: d.slug === 'cheatsheet' ? '公式与定理速查' : '中英文术语与符号',
+      shortTitle: d.slug === 'study_guide' ? '学习路径与验收' : (d.slug === 'cheatsheet' ? '公式与定理速查' : '中英文术语与符号'),
       shortTitleEn: shortEn,
       part: '附录',
       partEn: 'Appendices',
@@ -267,7 +267,7 @@ const INDEX_HTML = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>MIT 6.042J · Discrete Mathematics</title>
-  <meta name="description" content="Complete 25-lecture Chinese study notes for MIT 6.042J Mathematics for Computer Science (Fall 2010), pre-rendered with KaTeX math, Mermaid diagrams, cheatsheet, and glossary." />
+  <meta name="description" content="Unofficial Chinese self-study notes and assessment guide following MIT OCW 6.042J (Fall 2010). AI-assisted learning material." />
   <link rel="canonical" href="https://yuze-li2026.github.io/discrete-mathematics/" />
   <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="./styles.css?v=4" />
